@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+	<style>
+		@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@900&amp;display=swap');
+		text { font-family: 'Montserrat', Arial, sans-serif; font-weight: 900; }
+	</style>
+	<rect x="0" y="0" width="200" height="200" rx="34" fill="#2a2a2a"/>
+	<text x="100" y="132" font-size="90" text-anchor="middle">
+		<tspan fill="#f2f0eb">R</tspan><tspan fill="#d6a814">y</tspan><tspan fill="#f2f0eb">A</tspan>
+	</text>
+</svg>

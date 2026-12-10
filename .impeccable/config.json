@@ -1,0 +1,20 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "montserrat",
+        "createdAt": "2026-12-10T22:46:41.045Z",
+        "reason": "user confirmed: pidió Montserrat explícitamente para que combine con el logo real"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-10T22:46:41.482Z",
+        "reason": "user confirmed: pidió Inter explícitamente en las indicaciones de la web"
+      }
+    ]
+  }
+}

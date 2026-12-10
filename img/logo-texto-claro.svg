@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420">
+	<style>
+		@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&amp;display=swap');
+		.titulo { font-family: 'Montserrat', Arial, sans-serif; font-weight: 800; }
+		.rya { font-family: 'Montserrat', Arial, sans-serif; font-weight: 900; }
+		.ciudad { font-family: 'Montserrat', Arial, sans-serif; font-weight: 700; }
+	</style>
+
+	<text x="350" y="70" class="titulo" font-size="46" letter-spacing="2" fill="#f2f0eb" text-anchor="middle">REFORMA PLADUR</text>
+
+	<rect x="30" y="163" width="90" height="12" fill="#d6a814"/>
+	<rect x="580" y="163" width="90" height="12" fill="#d6a814"/>
+
+	<text x="350" y="250" class="rya" font-size="170" text-anchor="middle">
+		<tspan fill="#f2f0eb">R</tspan><tspan fill="#d6a814">y</tspan><tspan fill="#f2f0eb">A</tspan>
+	</text>
+
+	<text x="350" y="380" class="ciudad" font-size="30" letter-spacing="10" fill="#f2f0eb" text-anchor="middle">SEVILLA</text>
+</svg>
