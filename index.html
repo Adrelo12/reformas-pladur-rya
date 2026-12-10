@@ -165,17 +165,89 @@
 			</div>
 		</section>
 
-		<!-- ===== ANTES / DESPUÉS (fase 3) ===== -->
-		<section class="seccion-pendiente" id="antes-despues"><!-- TODO fase 3: comparador de imagenes --></section>
+		<!-- ===== ANTES / DESPUÉS ===== -->
+		<!-- TODO: sustituir los placeholders por fotos reales de obras (antes.jpg / despues.jpg) -->
+		<section class="seccion-antes-despues" id="antes-despues">
+			<h2 class="titulo-seccion">Antes y después</h2>
 
-		<!-- ===== GALERÍA (fase 3) ===== -->
-		<section class="seccion-pendiente" id="galeria"><!-- TODO fase 3: galeria masonry --></section>
+			<div class="comparador" data-comparador>
+				<div class="comparador-capa comparador-despues">
+					<span class="comparador-etiqueta">DESPUÉS</span>
+					<span class="comparador-aviso">// TODO: foto real</span>
+				</div>
+				<div class="comparador-capa comparador-antes">
+					<span class="comparador-etiqueta">ANTES</span>
+					<span class="comparador-aviso">// TODO: foto real</span>
+				</div>
+				<div class="comparador-manija">
+					<span class="comparador-manija-flechas">↔</span>
+				</div>
+			</div>
+		</section>
 
-		<!-- ===== CIFRAS (fase 3) ===== -->
-		<section class="seccion-pendiente" id="cifras"><!-- TODO fase 3: contadores --></section>
+		<!-- ===== GALERÍA DE OBRAS ===== -->
+		<!-- TODO: sustituir cada .galeria-item por una foto real de obra -->
+		<section class="seccion-galeria" id="galeria">
+			<h2 class="titulo-seccion">Galería de obras</h2>
+			<div class="galeria-rejilla">
+				<button class="galeria-item galeria-item-alta" data-velocidad="0.1" type="button"><span>Obra 01 // TODO</span></button>
+				<button class="galeria-item galeria-item-media" data-velocidad="0.25" type="button"><span>Obra 02 // TODO</span></button>
+				<button class="galeria-item galeria-item-baja" data-velocidad="0.05" type="button"><span>Obra 03 // TODO</span></button>
+				<button class="galeria-item galeria-item-media" data-velocidad="0.2" type="button"><span>Obra 04 // TODO</span></button>
+				<button class="galeria-item galeria-item-alta" data-velocidad="0.08" type="button"><span>Obra 05 // TODO</span></button>
+				<button class="galeria-item galeria-item-baja" data-velocidad="0.22" type="button"><span>Obra 06 // TODO</span></button>
+				<button class="galeria-item galeria-item-media" data-velocidad="0.12" type="button"><span>Obra 07 // TODO</span></button>
+				<button class="galeria-item galeria-item-alta" data-velocidad="0.18" type="button"><span>Obra 08 // TODO</span></button>
+			</div>
+			<div class="lightbox" data-lightbox hidden>
+				<button class="lightbox-cerrar" data-lightbox-cerrar type="button" aria-label="Cerrar">✕</button>
+				<div class="lightbox-contenido"></div>
+			</div>
+		</section>
 
-		<!-- ===== ZONA DE TRABAJO (fase 3) ===== -->
-		<section class="seccion-pendiente" id="zona"><!-- TODO fase 3: skyline de Sevilla y mapa --></section>
+		<!-- ===== CIFRAS ===== -->
+		<!-- TODO: cuando haya datos reales, rellenar data-cifra-objetivo con el numero y quitar el texto entre [ ] -->
+		<section class="seccion-cifras" id="cifras">
+			<div class="rejilla-cifras">
+				<div class="cifra">
+					<span class="cifra-numero" data-cifra-objetivo="">[AÑOS]</span>
+					<span class="cifra-etiqueta">años de experiencia</span>
+				</div>
+				<div class="cifra">
+					<span class="cifra-numero" data-cifra-objetivo="">[OBRAS]</span>
+					<span class="cifra-etiqueta">obras realizadas</span>
+				</div>
+				<div class="cifra">
+					<span class="cifra-numero" data-cifra-objetivo="">[M²]</span>
+					<span class="cifra-etiqueta">de pladur instalado</span>
+				</div>
+			</div>
+		</section>
+
+		<!-- ===== ZONA DE TRABAJO ===== -->
+		<section class="seccion-zona" id="zona">
+			<svg class="zona-skyline" viewBox="0 0 800 220" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+				<path class="zona-skyline-trazo" d="M0,210 L60,210 L60,150 L90,150 L90,210 L150,210 L150,120 L160,120 L160,100 L170,100 L170,120 L180,120 L180,210
+					L230,210 L230,170 Q245,150 260,170 L260,210
+					L300,210 L300,60 L308,60 L308,40 L316,52 L316,20 L324,20 L324,52 L332,40 L332,60 L340,60 L340,100 L350,100 L350,210
+					L400,210 L400,180 Q415,165 430,180 L430,210
+					L480,210 L480,140 Q500,120 520,140 Q540,120 560,140 L560,210
+					L610,210 L610,185 L630,165 L650,185 L650,210
+					L700,210 L700,190 Q715,178 730,190 L730,210 L800,210"/>
+			</svg>
+			<div class="zona-contenido">
+				<h2 class="zona-titulo" data-revelar>Trabajamos en Sevilla y provincia</h2>
+				<p class="zona-texto">Si tu reforma está en Sevilla capital o en cualquier municipio de la provincia, nos desplazamos para estudiar tu proyecto.</p>
+			</div>
+			<div class="zona-mapa">
+				<svg viewBox="0 0 300 260" aria-hidden="true">
+					<path class="zona-mapa-forma" d="M40,30 L120,15 L180,35 L230,20 L280,60 L260,110 L290,150 L250,200 L190,230 L120,240 L60,210 L30,160 L50,110 L20,70 Z"/>
+					<circle class="zona-mapa-punto" cx="150" cy="120" r="7"/>
+					<circle class="zona-mapa-pulso" cx="150" cy="120" r="7"/>
+				</svg>
+				<span class="zona-mapa-etiqueta">Sevilla capital</span>
+			</div>
+		</section>
 
 		<!-- ===== CONTACTO (fase 4) ===== -->
 		<section class="seccion-pendiente" id="contacto"><!-- TODO fase 4: formulario y CTA --></section>
