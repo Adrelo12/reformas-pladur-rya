@@ -2,6 +2,7 @@ import { NOMBRE_EMPRESA, LEMA, ZONA, TELEFONO_INTL } from "./config.js";
 import { iniciarSitio } from "./animaciones.js";
 import { iniciarSeccionesFase2 } from "./secciones.js";
 import { iniciarSeccionesFase3 } from "./fase3.js";
+import { iniciarSeccionesFase4 } from "./fase4.js";
 
 function rellenarDatosNegocio() {
 	document.querySelectorAll("[data-rellenar-nombre]").forEach((el) => {
@@ -28,6 +29,7 @@ function insertarSchemaOrg() {
 
 rellenarDatosNegocio();
 insertarSchemaOrg();
-iniciarSitio();
+const { lenis } = iniciarSitio();
 iniciarSeccionesFase2();
 iniciarSeccionesFase3();
+iniciarSeccionesFase4(lenis);

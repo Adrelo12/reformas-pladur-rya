@@ -55,7 +55,7 @@
 
 		<!-- ===== HERO 3D: "LA PARED QUE SE CONSTRUYE SOLA" ===== -->
 		<section class="seccion-hero-pin" id="hero">
-			<div class="hero-vista">
+			<div class="hero-vista" data-fondo="oscuro">
 				<div class="hero-escena" id="hero-canvas"></div>
 				<div class="hero-texto">
 					<h1 class="hero-nombre" data-texto-hero data-rellenar-nombre>Reformas Pladur RyA</h1>
@@ -199,7 +199,7 @@
 				<button class="galeria-item galeria-item-media" data-velocidad="0.12" type="button"><span>Obra 07 // TODO</span></button>
 				<button class="galeria-item galeria-item-alta" data-velocidad="0.18" type="button"><span>Obra 08 // TODO</span></button>
 			</div>
-			<div class="lightbox" data-lightbox hidden>
+			<div class="lightbox" data-lightbox role="dialog" aria-modal="true" aria-label="Foto de la obra" hidden>
 				<button class="lightbox-cerrar" data-lightbox-cerrar type="button" aria-label="Cerrar">✕</button>
 				<div class="lightbox-contenido"></div>
 			</div>
@@ -225,7 +225,7 @@
 		</section>
 
 		<!-- ===== ZONA DE TRABAJO ===== -->
-		<section class="seccion-zona" id="zona">
+		<section class="seccion-zona" id="zona" data-fondo="oscuro">
 			<svg class="zona-skyline" viewBox="0 0 800 220" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
 				<path class="zona-skyline-trazo" d="M0,210 L60,210 L60,150 L90,150 L90,210 L150,210 L150,120 L160,120 L160,100 L170,100 L170,120 L180,120 L180,210
 					L230,210 L230,170 Q245,150 260,170 L260,210
@@ -249,8 +249,39 @@
 			</div>
 		</section>
 
-		<!-- ===== CONTACTO (fase 4) ===== -->
-		<section class="seccion-pendiente" id="contacto"><!-- TODO fase 4: formulario y CTA --></section>
+		<!-- ===== CONTACTO ===== -->
+		<section class="seccion-contacto" id="contacto" data-fondo="claro">
+			<h2 class="contacto-titulo" data-texto-magnetico>¿Hablamos de tu obra?</h2>
+
+			<form class="formulario-contacto" data-formulario-contacto>
+				<div class="campo">
+					<label for="campo-nombre">Nombre</label>
+					<input type="text" id="campo-nombre" name="nombre" required>
+				</div>
+				<div class="campo">
+					<label for="campo-tipo">Tipo de trabajo</label>
+					<select id="campo-tipo" name="tipo" required>
+						<option value="">Selecciona una opción</option>
+						<option>Tabiques y trasdosados</option>
+						<option>Falsos techos con LED</option>
+						<option>Muebles y estanterías</option>
+						<option>Aislamiento térmico y acústico</option>
+						<option>Reformas en general</option>
+						<option>Otro</option>
+					</select>
+				</div>
+				<div class="campo">
+					<label for="campo-mensaje">Cuéntanos tu proyecto</label>
+					<textarea id="campo-mensaje" name="mensaje" rows="4" required></textarea>
+				</div>
+				<button type="submit" class="boton boton-acento boton-grande" data-magnetico>Enviar por WhatsApp</button>
+			</form>
+
+			<div class="contacto-cta">
+				<a href="https://wa.me/34691848496" target="_blank" rel="noopener" class="boton boton-acento boton-grande" data-magnetico">Escríbenos por WhatsApp</a>
+				<a href="tel:+34691848496" class="boton boton-contorno boton-grande" data-magnetico">Llamar ahora</a>
+			</div>
+		</section>
 
 	</main>
 
@@ -260,7 +291,13 @@
 		<p><a href="tel:+34691848496">691 84 84 96</a> · <a href="https://wa.me/34691848496" target="_blank" rel="noopener">WhatsApp</a></p>
 		<p data-rellenar-zona>Sevilla y provincia</p>
 		<p class="pie-year"></p>
+		<a href="#" class="pie-arriba" data-volver-arriba>Volver arriba ↑</a>
 	</footer>
+
+	<!-- ===== BOTÓN FLOTANTE DE WHATSAPP ===== -->
+	<a href="https://wa.me/34691848496" target="_blank" rel="noopener" class="whatsapp-flotante" aria-label="Escríbenos por WhatsApp">
+		<svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9 3 3 9 3 16c0 2.5.7 4.8 1.9 6.8L3 29l6.4-1.8c1.9 1.1 4.1 1.7 6.6 1.7 7 0 13-6 13-13S23 3 16 3zm0 23.6c-2.2 0-4.2-.6-6-1.7l-.4-.2-4 .9.9-3.9-.3-.4C5.1 19.5 4.4 17.8 4.4 16c0-6.4 5.2-11.6 11.6-11.6S27.6 9.6 27.6 16 22.4 26.6 16 26.6zm6.4-8.7c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-2-1.8-2.3-.2-.3 0-.5.1-.7.1-.1.3-.4.5-.6.1-.2.2-.3.3-.5.1-.2 0-.4 0-.6-.1-.2-.8-1.9-1.1-2.6-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.7 5.9 5.1.8.3 1.5.5 2 .7.8.3 1.6.2 2.1.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.4.2-1.6z"/></svg>
+	</a>
 
 	<!-- ===== LIBRERÍAS (CDN) ===== -->
 	<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>

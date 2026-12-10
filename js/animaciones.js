@@ -19,7 +19,7 @@ function iniciarScrollSuave() {
 }
 
 function iniciarNavegacionSuave() {
-	document.querySelectorAll('a[href^="#"]').forEach((enlace) => {
+	document.querySelectorAll('a[href^="#"]:not([href="#"])').forEach((enlace) => {
 		enlace.addEventListener("click", (evento) => {
 			const destino = document.querySelector(enlace.getAttribute("href"));
 			if (!destino) return;
@@ -155,4 +155,6 @@ export function iniciarSitio() {
 	iniciarPrecarga(() => {
 		ScrollTrigger.refresh();
 	});
+
+	return { lenis };
 }

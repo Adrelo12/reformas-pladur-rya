@@ -648,6 +648,144 @@ body {
 	color: var(--color-texto-suave);
 }
 
+/* ===== CONTACTO ===== */
+.seccion-contacto {
+	padding: 160px 20px;
+	text-align: center;
+	background: var(--color-yeso);
+	color: var(--color-negro);
+}
+
+.contacto-titulo {
+	font-size: 56px;
+	max-width: 820px;
+	margin: 0 auto 60px;
+}
+
+.contacto-titulo .caracter {
+	display: inline-block;
+	position: relative;
+}
+
+.formulario-contacto {
+	max-width: 480px;
+	margin: 0 auto 60px;
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	text-align: left;
+}
+
+.campo { display: flex; flex-direction: column; gap: 8px; }
+
+.campo label {
+	font-size: 13px;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	color: #5a5a5a;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+	font-family: var(--fuente-texto);
+	font-size: 16px;
+	padding: 14px 16px;
+	border: 1px solid rgba(42, 42, 42, 0.25);
+	border-radius: 8px;
+	background: #fff;
+	color: var(--color-negro);
+}
+
+.campo textarea { resize: vertical; }
+
+.formulario-contacto .boton { align-self: flex-start; }
+
+.contacto-cta {
+	display: flex;
+	gap: 16px;
+	justify-content: center;
+	flex-wrap: wrap;
+}
+
+.seccion-contacto .boton-contorno {
+	border-color: var(--color-negro);
+	color: var(--color-negro);
+}
+
+.seccion-contacto .boton-contorno:hover {
+	background: var(--color-negro);
+	color: var(--color-yeso);
+}
+
+/* ===== PIE: VOLVER ARRIBA ===== */
+.pie-arriba {
+	display: inline-block;
+	margin-top: 20px;
+	font-size: 13px;
+	letter-spacing: 1px;
+	text-transform: uppercase;
+	border-bottom: 1px solid currentColor;
+}
+
+/* ===== WHATSAPP FLOTANTE ===== */
+.whatsapp-flotante {
+	position: fixed;
+	right: 24px;
+	bottom: 24px;
+	width: 56px;
+	height: 56px;
+	border-radius: 50%;
+	background: var(--color-acento);
+	color: var(--color-negro);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 90;
+	box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+.whatsapp-flotante svg { width: 28px; height: 28px; }
+
+/* ===== CURSOR PERSONALIZADO (solo escritorio con raton fino) ===== */
+html.cursor-oculto,
+html.cursor-oculto * {
+	cursor: none !important;
+}
+
+.cursor-personalizado {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	background: var(--color-acento);
+	pointer-events: none;
+	z-index: 300;
+	mix-blend-mode: difference;
+	transform: translate(-50%, -50%);
+	will-change: transform, width, height;
+}
+
+/* ===== TRANSICIÓN DE FONDO ENTRE SECCIONES ===== */
+body {
+	transition: background-color 0.6s ease, color 0.6s ease;
+}
+
+body.fondo-claro { background-color: var(--color-yeso); color: var(--color-negro); }
+
+.cabecera-logo-oscuro { display: none; }
+
+body.fondo-claro .cabecera-logo-claro { display: none; }
+body.fondo-claro .cabecera-logo-oscuro { display: block; }
+
+body.fondo-claro .enlace-nav,
+body.fondo-claro .cabecera-telefono {
+	color: var(--color-negro);
+	border-color: var(--color-negro);
+}
+
 /* ===== SECCIONES PENDIENTES DE FASES SIGUIENTES (placeholder) ===== */
 .seccion-pendiente {
 	padding: 100px 20px;
@@ -684,6 +822,7 @@ body {
 	.rejilla-cifras { gap: 12px; }
 	.cifra-numero { font-size: 36px; }
 	.zona-titulo { font-size: 32px; }
+	.contacto-titulo { font-size: 36px; }
 }
 
 @media (max-width: 600px) {
@@ -699,4 +838,9 @@ body {
 	.seccion-hero-pin { height: 100vh; }
 	.seccion-servicios { height: auto; overflow: visible; }
 	.servicios-pista { flex-wrap: wrap; width: auto; padding: 0 20px; justify-content: center; }
+	.cursor-personalizado { display: none !important; }
+}
+
+@media (pointer: coarse) {
+	.cursor-personalizado { display: none !important; }
 }
