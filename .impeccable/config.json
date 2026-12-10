@@ -14,6 +14,24 @@
         "value": "inter",
         "createdAt": "2026-12-10T22:46:41.482Z",
         "reason": "user confirmed: pidió Inter explícitamente en las indicaciones de la web"
+      },
+      {
+        "rule": "all-caps-body",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-10T22:54:20.710Z",
+        "reason": "marquesina tipo ticker pedida explícitamente por el usuario (texto corto en bucle, no prosa continua)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-10T22:54:21.053Z",
+        "reason": "texto de la marquesina fluye a ras del borde a propósito, es una cinta de scroll continuo, no un bloque estático"
       }
     ]
   }

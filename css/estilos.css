@@ -269,6 +269,131 @@ body {
 	padding: 0 20px;
 }
 
+/* ===== MARQUESINA ===== */
+.seccion-marquesina {
+	overflow: hidden;
+	padding: 48px 0;
+	border-top: 1px solid rgba(242, 240, 235, 0.12);
+	border-bottom: 1px solid rgba(242, 240, 235, 0.12);
+}
+
+.marquesina-pista {
+	display: flex;
+	width: max-content;
+	will-change: transform;
+}
+
+.marquesina-grupo {
+	font-family: var(--fuente-titulo);
+	font-weight: 900;
+	font-size: 56px;
+	text-transform: uppercase;
+	white-space: nowrap;
+	color: var(--color-yeso);
+}
+
+/* ===== SERVICIOS: SCROLL HORIZONTAL ===== */
+.seccion-servicios {
+	height: 100vh;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	background: #232323;
+}
+
+.servicios-pista {
+	display: flex;
+	gap: 32px;
+	width: max-content;
+	padding: 0 8vw;
+	perspective: 1200px;
+}
+
+.tarjeta-servicio {
+	flex-shrink: 0;
+	width: 360px;
+	background: var(--color-negro);
+	border: 1px solid rgba(242, 240, 235, 0.12);
+	border-radius: 16px;
+	padding: 36px 28px;
+	transform-style: preserve-3d;
+	will-change: transform;
+}
+
+.tarjeta-servicio-icono {
+	width: 48px;
+	height: 48px;
+	color: var(--color-acento);
+	margin-bottom: 24px;
+}
+
+.tarjeta-servicio h3 {
+	font-size: 22px;
+	margin-bottom: 12px;
+}
+
+.tarjeta-servicio p {
+	color: var(--color-texto-suave);
+	font-size: 15px;
+	line-height: 1.5;
+}
+
+/* ===== CÓMO TRABAJAMOS ===== */
+.seccion-proceso {
+	padding: 140px 20px;
+}
+
+.proceso-contenedor {
+	position: relative;
+	max-width: 640px;
+	margin: 0 auto;
+	padding-left: 50px;
+}
+
+.proceso-linea {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 2px;
+	height: 100%;
+	overflow: visible;
+}
+
+.proceso-linea path {
+	fill: none;
+	stroke: var(--color-acento);
+	stroke-width: 2;
+	vector-effect: non-scaling-stroke;
+}
+
+.proceso-paso {
+	position: relative;
+	padding: 0 0 70px 30px;
+	opacity: 0;
+	transform: translateY(40px);
+}
+
+.proceso-paso:last-child { padding-bottom: 0; }
+
+.proceso-numero {
+	display: block;
+	font-family: var(--fuente-titulo);
+	font-weight: 900;
+	font-size: 15px;
+	color: var(--color-acento);
+	margin-bottom: 10px;
+}
+
+.proceso-paso h3 { font-size: 24px; margin-bottom: 10px; }
+
+.proceso-paso p {
+	color: var(--color-texto-suave);
+	font-size: 15px;
+	line-height: 1.5;
+	max-width: 460px;
+}
+
 /* ===== SECCIONES PENDIENTES DE FASES SIGUIENTES (placeholder) ===== */
 .seccion-pendiente {
 	padding: 100px 20px;
@@ -300,6 +425,8 @@ body {
 	.hero-lema { font-size: 24px; }
 	.hero-zona { font-size: 20px; }
 	.titulo-seccion { font-size: 32px; }
+	.marquesina-grupo { font-size: 34px; }
+	.tarjeta-servicio { width: 280px; }
 }
 
 @media (max-width: 600px) {
@@ -307,9 +434,12 @@ body {
 	.cabecera-nav { display: none; }
 	.cabecera-logo { height: 32px; }
 	.hero-nombre { font-size: 32px; }
+	.marquesina-grupo { font-size: 24px; }
 }
 
 /* ===== MOVIMIENTO REDUCIDO ===== */
 @media (prefers-reduced-motion: reduce) {
 	.seccion-hero-pin { height: 100vh; }
+	.seccion-servicios { height: auto; overflow: visible; }
+	.servicios-pista { flex-wrap: wrap; width: auto; padding: 0 20px; justify-content: center; }
 }

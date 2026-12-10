@@ -1,9 +1,7 @@
 import { iniciarEscenaHero } from "./escena-3d.js";
+import { prefiereMenosMovimiento, esMovil } from "./config.js";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
-
-const prefiereMenosMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const esMovil = window.matchMedia("(max-width: 768px)").matches;
 
 function mapaRango(valor, inicio, fin) {
 	if (fin === inicio) return valor >= fin ? 1 : 0;
