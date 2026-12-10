@@ -198,6 +198,14 @@ body {
 	z-index: 1;
 }
 
+.hero-vineta {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	pointer-events: none;
+	background: radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, 0.55) 100%);
+}
+
 .hero-texto {
 	position: absolute;
 	inset: 0;

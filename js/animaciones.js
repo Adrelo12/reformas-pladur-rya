@@ -110,14 +110,17 @@ function iniciarHero() {
 		scrub: 1,
 		onUpdate(self) {
 			const p = self.progress;
-			escenaHero.actualizarDesdeScroll({
-				esqueleto: mapaRango(p, 0, 0.25),
-				placas: mapaRango(p, 0.22, 0.5),
-				juntas: mapaRango(p, 0.45, 0.55),
-				pintura: mapaRango(p, 0.52, 0.68),
-				retirada: mapaRango(p, 0.68, 0.92),
-				luces: mapaRango(p, 0.8, 1),
-			});
+			escenaHero.actualizarDesdeScroll(
+				{
+					esqueleto: mapaRango(p, 0, 0.25),
+					placas: mapaRango(p, 0.22, 0.5),
+					juntas: mapaRango(p, 0.45, 0.55),
+					pintura: mapaRango(p, 0.52, 0.68),
+					retirada: mapaRango(p, 0.68, 0.92),
+					luces: mapaRango(p, 0.8, 1),
+				},
+				p
+			);
 			actualizarTextosHero(textosHero, p);
 		},
 	});
