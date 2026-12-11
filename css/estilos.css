@@ -174,9 +174,43 @@ body {
 .cabecera-telefono {
 	font-size: 14px;
 	border: 1px solid var(--color-yeso);
-	padding: 8px 18px;
+	padding: 12px 18px;
 	border-radius: 100px;
+	min-height: 44px;
+	display: inline-flex;
+	align-items: center;
 }
+
+.cabecera-telefono-menu { display: none; }
+
+/* ===== MENÚ HAMBURGUESA (movil) ===== */
+.menu-boton {
+	display: none;
+	width: 44px;
+	height: 44px;
+	border: none;
+	background: none;
+	padding: 0;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 5px;
+	cursor: pointer;
+}
+
+.menu-boton span {
+	display: block;
+	width: 24px;
+	height: 2px;
+	background: var(--color-yeso);
+	transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+body.fondo-claro .menu-boton span { background: var(--color-negro); }
+
+.menu-boton-abierto span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-boton-abierto span:nth-child(2) { opacity: 0; }
+.menu-boton-abierto span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
 /* ===== HERO (escena 3D fijada durante el scroll) ===== */
 .seccion-hero-pin {
@@ -187,6 +221,8 @@ body {
 .hero-vista {
 	position: relative;
 	height: 100vh;
+	height: 100svh;
+	height: 100dvh;
 	width: 100%;
 	overflow: hidden;
 	background: var(--color-negro);
@@ -303,6 +339,8 @@ body {
 /* ===== SERVICIOS: SCROLL HORIZONTAL ===== */
 .seccion-servicios {
 	height: 100vh;
+	height: 100svh;
+	height: 100dvh;
 	overflow: hidden;
 	display: flex;
 	flex-direction: column;
@@ -820,25 +858,116 @@ body.fondo-claro .cabecera-telefono {
 .pie p { margin: 6px 0; }
 
 /* ===== RESPONSIVE ===== */
+
+/* nunca permitir scroll horizontal, pase lo que pase en una seccion */
+html, body { max-width: 100%; overflow-x: hidden; }
+
+/* esta franja cubre tablets Y moviles en horizontal (hasta ~900px en cualquier
+   orientacion), para que el movil en landscape tambien reciba menu hamburguesa,
+   servicios en columna y pines mas cortos, no solo el movil en vertical */
 @media (max-width: 900px) {
-	.hero-nombre { font-size: 44px; }
-	.hero-lema { font-size: 24px; }
-	.hero-zona { font-size: 20px; }
 	.titulo-seccion { font-size: 32px; }
 	.marquesina-grupo { font-size: 34px; }
 	.tarjeta-servicio { width: 280px; }
 	.rejilla-cifras { gap: 12px; }
 	.cifra-numero { font-size: 36px; }
 	.zona-titulo { font-size: 32px; }
-	.contacto-titulo { font-size: 36px; }
+
+	.hero-nombre { font-size: 34px; }
+	.hero-lema { font-size: 20px; }
+	.hero-zona { font-size: 18px; }
+	.cabecera { padding: 16px 20px; }
+	.cabecera-telefono-fija { display: none; }
+	.menu-boton { display: flex; }
+
+	.cabecera-nav {
+		position: fixed;
+		inset: 0;
+		z-index: 95;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		justify-content: center;
+		gap: 28px;
+		padding: 0 40px;
+		background: var(--color-negro);
+		transform: translateX(100%);
+		transition: transform 0.4s ease;
+	}
+
+	body.fondo-claro .cabecera-nav { background: var(--color-yeso); }
+
+	.cabecera-nav-abierta { transform: translateX(0); }
+
+	.enlace-nav {
+		font-size: 24px;
+		min-height: 44px;
+		display: flex;
+		align-items: center;
+	}
+
+	.cabecera-telefono-menu {
+		display: inline-flex;
+		margin-top: 12px;
+	}
+
+	body.menu-abierto { overflow: hidden; }
+
+	/* el hero y el carrusel de servicios fijan menos distancia de scroll en movil */
+	.seccion-hero-pin { height: 230vh; }
+
+	.seccion-servicios {
+		height: auto;
+		min-height: 0;
+		overflow: visible;
+		padding: 100px 20px;
+	}
+
+	.servicios-pista {
+		flex-direction: column;
+		width: auto;
+		padding: 0;
+		gap: 24px;
+		perspective: none;
+	}
+
+	.tarjeta-servicio { width: 100%; }
+
+	.rejilla-cifras { grid-template-columns: 1fr; gap: 28px; }
+
+	.galeria-rejilla { columns: 1; }
+
+	.contacto-titulo { font-size: 30px; }
+	.comparador-manija-flechas { width: 48px; height: 48px; }
+
+	.boton { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+
+	.whatsapp-flotante {
+		bottom: calc(20px + env(safe-area-inset-bottom));
+		right: 16px;
+	}
+
+	.pie-arriba { min-height: 44px; display: inline-flex; align-items: center; }
 }
 
-@media (max-width: 600px) {
-	.cabecera { padding: 16px 20px; }
-	.cabecera-nav { display: none; }
-	.cabecera-logo { height: 32px; }
-	.hero-nombre { font-size: 32px; }
-	.marquesina-grupo { font-size: 24px; }
+/* pantallas muy pequeñas (360-430px) */
+@media (max-width: 430px) {
+	.hero-nombre { font-size: 26px; }
+	.hero-lema { font-size: 18px; }
+	.hero-zona { font-size: 17px; }
+	.titulo-seccion { font-size: 26px; }
+	.franja-texto { font-size: 20px; }
+	.marquesina-grupo { font-size: 20px; }
+	.cabecera-logo { height: 28px; }
+	.contacto-titulo { font-size: 24px; }
+	.zona-titulo { font-size: 24px; }
+	.cifra-numero { font-size: 32px; }
+}
+
+/* movil en horizontal: el hero no necesita tanta distancia de scroll */
+@media (max-width: 900px) and (orientation: landscape) {
+	.seccion-hero-pin { height: 180vh; }
+	.hero-nombre { font-size: 30px; }
 }
 
 /* ===== MOVIMIENTO REDUCIDO ===== */

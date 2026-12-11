@@ -1,8 +1,8 @@
-import { prefiereMenosMovimiento, esMovil, TELEFONO_WA } from "./config.js";
+import { prefiereMenosMovimiento, esTactil, TELEFONO_WA } from "./config.js";
 
 /* ===== BOTONES MAGNÉTICOS ===== */
 function iniciarBotonesMagneticos() {
-	if (esMovil || prefiereMenosMovimiento) return;
+	if (esTactil || prefiereMenosMovimiento) return;
 	document.querySelectorAll("[data-magnetico]").forEach((boton) => {
 		boton.addEventListener("pointermove", (evento) => {
 			const caja = boton.getBoundingClientRect();
@@ -19,7 +19,7 @@ function iniciarBotonesMagneticos() {
 /* ===== TÍTULO DE CONTACTO: LETRAS QUE REACCIONAN AL RATÓN ===== */
 function iniciarTextoMagnetico() {
 	const titulo = document.querySelector("[data-texto-magnetico]");
-	if (!titulo || esMovil || prefiereMenosMovimiento) return;
+	if (!titulo || esTactil || prefiereMenosMovimiento) return;
 
 	const caracteres = new SplitText(titulo, { type: "chars", charsClass: "caracter" }).chars;
 	const radio = 90;
@@ -47,7 +47,7 @@ function iniciarTextoMagnetico() {
 
 /* ===== CURSOR PERSONALIZADO ===== */
 function iniciarCursorPersonalizado() {
-	if (esMovil || prefiereMenosMovimiento || !window.matchMedia("(pointer: fine)").matches) return;
+	if (esTactil || prefiereMenosMovimiento) return;
 
 	const cursor = document.createElement("div");
 	cursor.className = "cursor-personalizado";

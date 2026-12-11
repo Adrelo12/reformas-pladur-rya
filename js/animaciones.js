@@ -11,7 +11,8 @@ function mapaRango(valor, inicio, fin) {
 /* ===== SCROLL SUAVE (LENIS + GSAP) ===== */
 let lenis = null;
 function iniciarScrollSuave() {
-	if (prefiereMenosMovimiento) return;
+	// en movil dejamos el scroll tactil nativo del sistema (mas fluido, sin tirones)
+	if (prefiereMenosMovimiento || esMovil) return;
 	lenis = new Lenis({ autoRaf: false });
 	lenis.on("scroll", ScrollTrigger.update);
 	gsap.ticker.add((tiempo) => lenis.raf(tiempo * 1000));
@@ -125,11 +126,13 @@ function iniciarHero() {
 		},
 	});
 
-	window.addEventListener("pointermove", (evento) => {
-		const x = evento.clientX / window.innerWidth - 0.5;
-		const y = evento.clientY / window.innerHeight - 0.5;
-		escenaHero.actualizarParalaje(x, y);
-	});
+	if (!esMovil) {
+		window.addEventListener("pointermove", (evento) => {
+			const x = evento.clientX / window.innerWidth - 0.5;
+			const y = evento.clientY / window.innerHeight - 0.5;
+			escenaHero.actualizarParalaje(x, y);
+		});
+	}
 
 	const observador = new IntersectionObserver(
 		([entrada]) => escenaHero.establecerVisible(entrada.isIntersecting),
@@ -137,9 +140,44 @@ function iniciarHero() {
 	);
 	observador.observe(document.querySelector(".seccion-hero-pin"));
 
-	window.addEventListener("resize", () => escenaHero.alRedimensionar());
-
 	return escenaHero;
+}
+
+/* ===== REDIMENSIONADO Y CAMBIO DE ORIENTACION ===== */
+function iniciarRedimensionado(escenaHero) {
+	let temporizador = null;
+	const alCambiarTamano = () => {
+		clearTimeout(temporizador);
+		temporizador = setTimeout(() => {
+			escenaHero?.alRedimensionar();
+			ScrollTrigger.refresh();
+		}, 200);
+	};
+	window.addEventListener("resize", alCambiarTamano);
+	window.addEventListener("orientationchange", alCambiarTamano);
+}
+
+/* ===== MENÚ MÓVIL (HAMBURGUESA) ===== */
+function iniciarMenuMovil() {
+	const boton = document.querySelector("[data-menu-boton]");
+	const nav = document.querySelector(".cabecera-nav");
+	if (!boton || !nav) return;
+
+	boton.addEventListener("click", () => {
+		const abierto = nav.classList.toggle("cabecera-nav-abierta");
+		boton.classList.toggle("menu-boton-abierto", abierto);
+		boton.setAttribute("aria-expanded", String(abierto));
+		document.body.classList.toggle("menu-abierto", abierto);
+	});
+
+	nav.querySelectorAll("a").forEach((enlace) =>
+		enlace.addEventListener("click", () => {
+			nav.classList.remove("cabecera-nav-abierta");
+			boton.classList.remove("menu-boton-abierto");
+			boton.setAttribute("aria-expanded", "false");
+			document.body.classList.remove("menu-abierto");
+		})
+	);
 }
 
 /* ===== PIE: AÑO ACTUAL ===== */
@@ -152,8 +190,10 @@ function iniciarPieAnio() {
 export function iniciarSitio() {
 	iniciarScrollSuave();
 	iniciarNavegacionSuave();
+	iniciarMenuMovil();
 	iniciarPieAnio();
-	iniciarHero();
+	const escenaHero = iniciarHero();
+	iniciarRedimensionado(escenaHero);
 
 	iniciarPrecarga(() => {
 		ScrollTrigger.refresh();
