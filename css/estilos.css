@@ -866,6 +866,10 @@ html, body { max-width: 100%; overflow-x: hidden; }
    orientacion), para que el movil en landscape tambien reciba menu hamburguesa,
    servicios en columna y pines mas cortos, no solo el movil en vertical */
 @media (max-width: 900px) {
+	/* por debajo de 900px el nombre/lema/zona del hero pueden partirse en 2 lineas
+	   en vez de encogerse hasta ilegible o cortarse por el borde */
+	.hero-texto > * { white-space: normal; max-width: 92vw; }
+
 	.titulo-seccion { font-size: 32px; }
 	.marquesina-grupo { font-size: 34px; }
 	.tarjeta-servicio { width: 280px; }
@@ -952,8 +956,8 @@ html, body { max-width: 100%; overflow-x: hidden; }
 
 /* pantallas muy pequeñas (360-430px) */
 @media (max-width: 430px) {
-	.hero-nombre { font-size: 26px; }
-	.hero-lema { font-size: 18px; }
+	.hero-nombre { font-size: 30px; }
+	.hero-lema { font-size: 19px; }
 	.hero-zona { font-size: 17px; }
 	.titulo-seccion { font-size: 26px; }
 	.franja-texto { font-size: 20px; }
