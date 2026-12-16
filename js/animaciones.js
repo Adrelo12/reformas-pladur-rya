@@ -62,33 +62,48 @@ function iniciarPrecarga(callback) {
 	});
 }
 
-/* ===== TEXTOS DEL HERO (letra a letra, ligados al scroll) ===== */
-function prepararTextosHero() {
-	return [...document.querySelectorAll("[data-texto-hero]")].map((elemento) => ({
-		elemento,
-		caracteres: new SplitText(elemento, { type: "chars", charsClass: "caracter" }).chars,
-	}));
-}
+/* ===== TEXTO DENTRO DEL HUECO DE TV (posicion/escala por proyeccion 3D) ===== */
+const FUENTE_NOMBRE_DISENO = 90; // px, coincide con .hueco-nombre en el CSS
+const MINIMO_NOMBRE_ESCRITORIO = 64;
+const MINIMO_NOMBRE_MOVIL = 36;
 
-const RANGOS_TEXTO_HERO = [
-	{ entrada: [0.02, 0.12], salida: [0.18, 0.23] },
-	{ entrada: [0.27, 0.35], salida: [0.44, 0.49] },
-	{ entrada: [0.74, 0.85], salida: [1, 1] },
-];
+function iniciarHuecoTexto(escenaHero) {
+	const contenedor = document.getElementById("hueco-texto");
+	if (!contenedor) return;
 
-function actualizarTextosHero(textos, progreso) {
-	textos.forEach(({ caracteres }, indice) => {
-		const [entradaIni, entradaFin] = RANGOS_TEXTO_HERO[indice].entrada;
-		const [salidaIni, salidaFin] = RANGOS_TEXTO_HERO[indice].salida;
-		const salida = 1 - mapaRango(progreso, salidaIni, salidaFin);
+	// tamano real del bloque de texto a escala 1 (90px de titulo), medido una vez:
+	// asi la escala para que "quepa en el hueco" se calcula sobre el tamano real,
+	// no sobre un numero inventado que podia desbordar la pantalla.
+	contenedor.style.transformOrigin = "0 0";
+	let anchoNatural = 0;
+	let altoNatural = 0;
+	function medirTamanoNatural() {
+		const transformPrevio = contenedor.style.transform;
+		contenedor.style.transform = "scale(1)";
+		anchoNatural = contenedor.offsetWidth || anchoNatural;
+		altoNatural = contenedor.offsetHeight || altoNatural;
+		contenedor.style.transform = transformPrevio;
+	}
+	medirTamanoNatural();
+	document.fonts?.ready.then(medirTamanoNatural);
+	window.addEventListener("resize", medirTamanoNatural);
 
-		caracteres.forEach((caracter, i) => {
-			const umbral = entradaIni + (i / caracteres.length) * (entradaFin - entradaIni) * 0.7;
-			const entrada = mapaRango(progreso, umbral, umbral + (entradaFin - entradaIni) * 0.3);
-			const visibilidad = entrada * salida;
-			caracter.style.opacity = visibilidad;
-			caracter.style.transform = `translateY(${(1 - entrada) * 60}%)`;
-		});
+	escenaHero.registrarProyeccion(({ centroX, centroY, ancho, anchoContenedor }) => {
+		if (!anchoNatural) return;
+		const minimo = esMovil ? MINIMO_NOMBRE_MOVIL : MINIMO_NOMBRE_ESCRITORIO;
+		const escalaMinima = minimo / FUENTE_NOMBRE_DISENO;
+
+		// el hueco no siempre esta centrado en la pantalla (camara en 3/4): el limite
+		// real es el hueco MENOR de los dos lados desde el centro hasta cada borde
+		const espacioMitad = Math.min(centroX, anchoContenedor - centroX) * 0.92;
+		const escalaMaxima = (espacioMitad * 2) / anchoNatural;
+
+		let escala = Math.max(ancho / anchoNatural, escalaMinima);
+		escala = Math.min(escala, escalaMaxima);
+
+		const x = centroX - (anchoNatural * escala) / 2;
+		const y = centroY - (altoNatural * escala) / 2;
+		contenedor.style.transform = `translate(${x}px, ${y}px) scale(${escala})`;
 	});
 }
 
@@ -96,10 +111,15 @@ function actualizarTextosHero(textos, progreso) {
 function iniciarHero() {
 	const contenedor = document.getElementById("hero-canvas");
 	const escenaHero = iniciarEscenaHero({ contenedor, prefiereMenosMovimiento, esMovil });
-	const textosHero = prepararTextosHero();
+	iniciarHuecoTexto(escenaHero);
+	const textoHueco = document.getElementById("hueco-texto");
 
 	if (prefiereMenosMovimiento) {
-		actualizarTextosHero(textosHero, 1);
+		escenaHero.actualizarDesdeScroll({ esqueleto: 1, placas: 1, juntas: 0, pintura: 1, luces: 1 }, 1);
+		if (textoHueco) {
+			textoHueco.style.opacity = 1;
+			textoHueco.classList.add("hueco-texto-pintado");
+		}
 		return escenaHero;
 	}
 
@@ -113,16 +133,15 @@ function iniciarHero() {
 			const p = self.progress;
 			escenaHero.actualizarDesdeScroll(
 				{
-					esqueleto: mapaRango(p, 0, 0.25),
-					placas: mapaRango(p, 0.22, 0.5),
-					juntas: mapaRango(p, 0.45, 0.55),
-					pintura: mapaRango(p, 0.52, 0.68),
-					retirada: mapaRango(p, 0.68, 0.92),
-					luces: mapaRango(p, 0.8, 1),
+					esqueleto: mapaRango(p, 0, 0.22),
+					placas: mapaRango(p, 0.2, 0.48),
+					juntas: mapaRango(p, 0.44, 0.55),
+					pintura: mapaRango(p, 0.52, 0.7),
+					luces: mapaRango(p, 0.78, 1),
 				},
 				p
 			);
-			actualizarTextosHero(textosHero, p);
+			if (textoHueco) textoHueco.style.opacity = mapaRango(p, 0.05, 0.14);
 		},
 	});
 

@@ -225,7 +225,7 @@ body.fondo-claro .menu-boton span { background: var(--color-negro); }
 	height: 100dvh;
 	width: 100%;
 	overflow: hidden;
-	background: var(--color-negro);
+	background: #e9e5db;
 }
 
 .hero-escena {
@@ -239,49 +239,47 @@ body.fondo-claro .menu-boton span { background: var(--color-negro); }
 	inset: 0;
 	z-index: 1;
 	pointer-events: none;
-	background: radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, 0.55) 100%);
+	background: radial-gradient(ellipse at center, transparent 55%, rgba(40, 32, 18, 0.28) 100%);
 }
 
-.hero-texto {
+/* ===== TEXTO DENTRO DEL HUECO DE TV: posicionado por proyeccion 3D->pantalla ===== */
+.hueco-texto {
 	position: absolute;
-	inset: 0;
+	top: 0;
+	left: 0;
 	z-index: 2;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	text-align: center;
+	opacity: 0;
 	pointer-events: none;
-	padding: 0 20px;
-}
-
-.hero-texto > * {
-	position: absolute;
-	top: 50%;
-	left: 50%;
-	transform: translate(-50%, -50%);
+	text-align: center;
 	white-space: nowrap;
+	color: var(--color-negro);
+	text-shadow: 0 1px 3px rgba(255, 255, 255, 0.85), 0 2px 16px rgba(255, 255, 255, 0.6);
+	will-change: transform;
 }
 
-.hero-nombre {
-	font-size: 72px;
+.hueco-nombre {
+	font-size: 90px;
 	text-transform: uppercase;
-	max-width: 900px;
+	margin: 0;
+	line-height: 1;
 }
 
-.hero-lema {
-	font-size: 34px;
+.hueco-nombre .dorado { color: var(--color-acento); }
+
+.hueco-lema {
+	font-size: 30px;
 	color: var(--color-acento);
 	text-transform: uppercase;
 	letter-spacing: 2px;
+	margin: 14px 0 0;
 }
 
-.hero-zona {
-	font-size: 26px;
-	color: var(--color-texto-suave);
+.hueco-zona {
+	font-size: 24px;
 	letter-spacing: 1px;
+	margin: 8px 0 0;
+	opacity: 0.92;
 }
-
-.hero-texto .caracter { display: inline-block; }
 
 .hero-scroll-aviso {
 	position: absolute;

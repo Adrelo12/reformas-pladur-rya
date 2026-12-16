@@ -11,6 +11,11 @@ function rellenarDatosNegocio() {
 	});
 	document.querySelectorAll("[data-rellenar-lema]").forEach((el) => (el.textContent = LEMA));
 	document.querySelectorAll("[data-rellenar-zona]").forEach((el) => (el.textContent = ZONA));
+
+	// igual que data-rellenar-nombre, pero resalta la "y" de "RyA" en dorado
+	document.querySelectorAll("[data-rellenar-nombre-oro]").forEach((el) => {
+		el.innerHTML = NOMBRE_EMPRESA.replace("RyA", 'R<span class="dorado">y</span>A');
+	});
 }
 
 function insertarSchemaOrg() {
