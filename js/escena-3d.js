@@ -8,10 +8,12 @@ import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 
 const COLOR_GALVANIZADO = 0xc9cdd1;
 const COLOR_PLACA_CRUDA = 0xdcd6c8;
-const COLOR_PLACA_PINTADA = 0xf7f5f0;
+const COLOR_PLACA_PINTADA = 0xf4f2ee;
+const COLOR_PARED_SALA = 0xe6e1d8;
+const COLOR_HUECO_INTERIOR = 0xd9d2c4;
 const COLOR_CINTA = 0xfbfaf6;
 const COLOR_LED = 0xd6a814;
-const COLOR_FONDO = 0xe9e5db;
+const COLOR_FONDO = 0xe6e1d8;
 
 const ALTO_MUEBLE = 2.6;
 const ANCHO_MUEBLE = 3.0;
@@ -64,32 +66,35 @@ function crearTexturaTarima() {
 	canvas.width = w;
 	canvas.height = h;
 	const ctx = canvas.getContext("2d");
-	const alturaLama = 64;
+	const alturaLama = 86;
 	for (let fila = 0; fila < h / alturaLama; fila++) {
-		const desfase = (fila % 2) * 90;
-		for (let x = -90; x < w; x += 180) {
-			const tono = 150 + Math.round((Math.random() - 0.5) * 22);
-			ctx.fillStyle = `rgb(${tono},${tono - 6},${tono - 14})`;
-			ctx.fillRect(x + desfase, fila * alturaLama, 178, alturaLama - 2);
+		const desfase = (fila % 2) * 130;
+		for (let x = -130; x < w; x += 260) {
+			const tono = 150 + Math.round((Math.random() - 0.5) * 20);
+			ctx.fillStyle = `rgb(${tono},${tono},${tono + 2})`;
+			ctx.fillRect(x + desfase, fila * alturaLama, 254, alturaLama - 3);
+
+			// veta longitudinal, suave, a lo largo de la lama (no manchas sueltas)
+			ctx.globalAlpha = 0.09;
+			ctx.strokeStyle = "#000000";
+			for (let v = 0; v < 3; v++) {
+				const y = fila * alturaLama + 6 + Math.random() * (alturaLama - 12);
+				ctx.beginPath();
+				ctx.moveTo(x + desfase, y);
+				ctx.lineTo(x + desfase + 254, y + (Math.random() - 0.5) * 8);
+				ctx.stroke();
+			}
+			ctx.globalAlpha = 1;
 		}
-		ctx.strokeStyle = "rgba(0,0,0,0.18)";
+		ctx.strokeStyle = "rgba(0,0,0,0.25)";
 		ctx.beginPath();
 		ctx.moveTo(0, fila * alturaLama);
 		ctx.lineTo(w, fila * alturaLama);
 		ctx.stroke();
 	}
-	ctx.globalAlpha = 0.08;
-	ctx.strokeStyle = "#000000";
-	for (let i = 0; i < 140; i++) {
-		const y = Math.random() * h;
-		ctx.beginPath();
-		ctx.moveTo(Math.random() * w, y);
-		ctx.lineTo(Math.random() * w, y + (Math.random() - 0.5) * 10);
-		ctx.stroke();
-	}
 	const textura = new THREE.CanvasTexture(canvas);
 	textura.wrapS = textura.wrapT = THREE.RepeatWrapping;
-	textura.repeat.set(3, 3);
+	textura.repeat.set(2.6, 2.6);
 	return textura;
 }
 
@@ -207,26 +212,27 @@ export function iniciarEscenaHero({ contenedor, prefiereMenosMovimiento, esMovil
 	renderizador.shadowMap.enabled = !esMovil;
 	renderizador.shadowMap.type = THREE.PCFSoftShadowMap;
 	renderizador.toneMapping = THREE.ACESFilmicToneMapping;
-	renderizador.toneMappingExposure = 1.15;
+	renderizador.toneMappingExposure = 0.92;
 	renderizador.outputColorSpace = THREE.SRGBColorSpace;
 	contenedor.appendChild(renderizador.domElement);
 
 	const pmremGenerator = new THREE.PMREMGenerator(renderizador);
 	const entorno = new RoomEnvironment();
 	escena.environment = pmremGenerator.fromScene(entorno, 0.04).texture;
-	escena.environmentIntensity = 0.45;
+	escena.environmentIntensity = 0.5;
 	entorno.dispose();
 	pmremGenerator.dispose();
 
-	/* ===== LUCES: interior diurno, sin zonas negras ===== */
-	escena.add(new THREE.HemisphereLight(0xffffff, 0xd8d2c4, 0.75));
+	/* ===== LUCES: interior diurno con contraste, sin negros puros ===== */
+	escena.add(new THREE.HemisphereLight(0xffffff, 0xd8d2c4, 0.48));
 
-	const luzVentanaIzq = new THREE.DirectionalLight(0xfff1d6, esMovil ? 1.3 : 1.8);
+	// luz principal: ventana lateral, intensa, con sombras suaves pero definidas
+	const luzVentanaIzq = new THREE.DirectionalLight(0xfff1d6, esMovil ? 1.8 : 2.3);
 	luzVentanaIzq.position.set(-3.2, 2.4, 1.6);
 	luzVentanaIzq.target.position.set(0.2, 1.2, 0);
 	luzVentanaIzq.castShadow = !esMovil;
 	if (!esMovil) {
-		luzVentanaIzq.shadow.mapSize.set(1024, 1024);
+		luzVentanaIzq.shadow.mapSize.set(2048, 2048);
 		luzVentanaIzq.shadow.camera.left = -4;
 		luzVentanaIzq.shadow.camera.right = 4;
 		luzVentanaIzq.shadow.camera.top = 4;
@@ -235,12 +241,13 @@ export function iniciarEscenaHero({ contenedor, prefiereMenosMovimiento, esMovil
 	}
 	escena.add(luzVentanaIzq, luzVentanaIzq.target);
 
-	const luzVentanaDer = new THREE.DirectionalLight(0xeaf2ff, 1.0);
+	// relleno frio, suave, desde el lado contrario: no debe competir con la sombra principal
+	const luzVentanaDer = new THREE.DirectionalLight(0xeaf2ff, 0.55);
 	luzVentanaDer.position.set(3, 2.2, -1.4);
 	luzVentanaDer.target.position.set(-0.2, 1.2, 0);
 	escena.add(luzVentanaDer, luzVentanaDer.target);
 
-	const luzRelleno = new THREE.AmbientLight(0xffffff, 0.35);
+	const luzRelleno = new THREE.AmbientLight(0xffffff, 0.2);
 	escena.add(luzRelleno);
 
 	/* ===== SALA: SUELO, PAREDES, TECHO (DoubleSide, colores claros) ===== */
@@ -257,7 +264,7 @@ export function iniciarEscenaHero({ contenedor, prefiereMenosMovimiento, esMovil
 	suelo.receiveShadow = !esMovil;
 	grupoSala.add(suelo);
 
-	const materialPared = new THREE.MeshStandardMaterial({ color: COLOR_PLACA_PINTADA, roughness: 0.92, side: THREE.DoubleSide });
+	const materialPared = new THREE.MeshStandardMaterial({ color: COLOR_PARED_SALA, roughness: 0.92, side: THREE.DoubleSide });
 
 	const paredFondo = new THREE.Mesh(new THREE.PlaneGeometry(X_PARED_DER - X_PARED_IZQ, Y_TECHO), materialPared);
 	paredFondo.position.set(0, Y_TECHO / 2, Z_PARED_FONDO);
@@ -320,7 +327,7 @@ export function iniciarEscenaHero({ contenedor, prefiereMenosMovimiento, esMovil
 	// techo con focos empotrados
 	const techo = new THREE.Mesh(
 		new THREE.PlaneGeometry(X_PARED_DER - X_PARED_IZQ, Z_FRENTE_SALA - Z_PARED_FONDO),
-		new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95, side: THREE.DoubleSide })
+		new THREE.MeshStandardMaterial({ color: 0xece6da, roughness: 0.95, side: THREE.DoubleSide })
 	);
 	techo.rotation.x = Math.PI / 2;
 	techo.position.set(0, Y_TECHO, (Z_PARED_FONDO + Z_FRENTE_SALA) / 2);
@@ -396,10 +403,11 @@ export function iniciarEscenaHero({ contenedor, prefiereMenosMovimiento, esMovil
 	});
 
 	/* ===== PANELES TRASEROS DE LOS HUECOS (fijos) ===== */
-	const materialHueco = new THREE.MeshStandardMaterial({ color: COLOR_PLACA_PINTADA, roughness: 0.9, transparent: true, opacity: 0 });
+	const materialHueco = new THREE.MeshStandardMaterial({ color: COLOR_HUECO_INTERIOR, roughness: 0.95, transparent: true, opacity: 0 });
 	const panelesHueco = HUECOS.map((h) => {
 		const panel = new THREE.Mesh(new THREE.PlaneGeometry(h.ancho, h.alto), materialHueco);
 		panel.position.set(h.x, h.y, -FONDO_MUEBLE / 2 + 0.03);
+		panel.receiveShadow = !esMovil;
 		grupoObra.add(panel);
 		return panel;
 	});
@@ -604,12 +612,13 @@ export function iniciarEscenaHero({ contenedor, prefiereMenosMovimiento, esMovil
 		composer.addPass(new RenderPass(escena, camara));
 
 		const saoPass = new SAOPass(escena, camara);
-		saoPass.params.saoIntensity = 0.01;
+		saoPass.params.saoIntensity = 0.035;
 		saoPass.params.saoScale = 4;
-		saoPass.params.saoKernelRadius = 20;
+		saoPass.params.saoKernelRadius = 16;
 		composer.addPass(saoPass);
 
-		const bloomPass = new UnrealBloomPass(new THREE.Vector2(contenedor.clientWidth, contenedor.clientHeight), 0.5, 0.4, 1.35);
+		// umbral alto: solo la tira LED y los focos (muy por encima del blanco de paredes) hacen bloom
+		const bloomPass = new UnrealBloomPass(new THREE.Vector2(contenedor.clientWidth, contenedor.clientHeight), 0.4, 0.3, 1.55);
 		composer.addPass(bloomPass);
 		composer.addPass(new OutputPass());
 	}

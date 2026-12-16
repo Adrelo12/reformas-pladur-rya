@@ -12,9 +12,10 @@ function rellenarDatosNegocio() {
 	document.querySelectorAll("[data-rellenar-lema]").forEach((el) => (el.textContent = LEMA));
 	document.querySelectorAll("[data-rellenar-zona]").forEach((el) => (el.textContent = ZONA));
 
-	// igual que data-rellenar-nombre, pero resalta la "y" de "RyA" en dorado
+	// igual que data-rellenar-nombre, pero en mayusculas con la "y" de "RyA" en
+	// minuscula y dorada (el CSS ya no fuerza uppercase para no capitalizar esa "y")
 	document.querySelectorAll("[data-rellenar-nombre-oro]").forEach((el) => {
-		el.innerHTML = NOMBRE_EMPRESA.replace("RyA", 'R<span class="dorado">y</span>A');
+		el.innerHTML = NOMBRE_EMPRESA.toUpperCase().replace("RYA", 'R<span class="dorado">y</span>A');
 	});
 }
 

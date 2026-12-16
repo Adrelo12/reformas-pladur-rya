@@ -13,50 +13,49 @@ function iniciarRevelados() {
 	});
 }
 
-/* ===== ANTES / DESPUÉS: DESLIZADOR ARRASTRABLE ===== */
+/* ===== ANTES / DESPUÉS: DESLIZADOR ARRASTRABLE (uno por cada .comparador) ===== */
 function iniciarComparador() {
-	const comparador = document.querySelector("[data-comparador]");
-	if (!comparador) return;
+	gsap.utils.toArray("[data-comparador]").forEach((comparador) => {
+		const antes = comparador.querySelector(".comparador-antes");
+		const manija = comparador.querySelector(".comparador-manija");
+		let arrastrando = false;
+		let porcentajeActual = 50;
 
-	const antes = comparador.querySelector(".comparador-antes");
-	const manija = comparador.querySelector(".comparador-manija");
-	let arrastrando = false;
-	let porcentajeActual = 50;
+		manija.setAttribute("role", "slider");
+		manija.setAttribute("tabindex", "0");
+		manija.setAttribute("aria-label", "Comparar estructura y pladur montado");
+		manija.setAttribute("aria-valuemin", "0");
+		manija.setAttribute("aria-valuemax", "100");
 
-	manija.setAttribute("role", "slider");
-	manija.setAttribute("tabindex", "0");
-	manija.setAttribute("aria-label", "Comparar antes y después");
-	manija.setAttribute("aria-valuemin", "0");
-	manija.setAttribute("aria-valuemax", "100");
+		function aplicarPorcentaje(porcentaje) {
+			porcentajeActual = Math.min(100, Math.max(0, porcentaje));
+			antes.style.clipPath = `inset(0 ${100 - porcentajeActual}% 0 0)`;
+			manija.style.left = `${porcentajeActual}%`;
+			manija.setAttribute("aria-valuenow", Math.round(porcentajeActual));
+		}
 
-	function aplicarPorcentaje(porcentaje) {
-		porcentajeActual = Math.min(100, Math.max(0, porcentaje));
-		antes.style.clipPath = `inset(0 ${100 - porcentajeActual}% 0 0)`;
-		manija.style.left = `${porcentajeActual}%`;
-		manija.setAttribute("aria-valuenow", Math.round(porcentajeActual));
-	}
+		function moverA(xCliente) {
+			const caja = comparador.getBoundingClientRect();
+			aplicarPorcentaje(((xCliente - caja.left) / caja.width) * 100);
+		}
 
-	function moverA(xCliente) {
-		const caja = comparador.getBoundingClientRect();
-		aplicarPorcentaje(((xCliente - caja.left) / caja.width) * 100);
-	}
+		manija.addEventListener("keydown", (evento) => {
+			if (evento.key === "ArrowLeft") aplicarPorcentaje(porcentajeActual - 5);
+			else if (evento.key === "ArrowRight") aplicarPorcentaje(porcentajeActual + 5);
+			else return;
+			evento.preventDefault();
+		});
 
-	manija.addEventListener("keydown", (evento) => {
-		if (evento.key === "ArrowLeft") aplicarPorcentaje(porcentajeActual - 5);
-		else if (evento.key === "ArrowRight") aplicarPorcentaje(porcentajeActual + 5);
-		else return;
-		evento.preventDefault();
+		comparador.addEventListener("pointerdown", (evento) => {
+			arrastrando = true;
+			comparador.setPointerCapture(evento.pointerId);
+			moverA(evento.clientX);
+		});
+		comparador.addEventListener("pointermove", (evento) => {
+			if (arrastrando) moverA(evento.clientX);
+		});
+		["pointerup", "pointercancel"].forEach((tipo) => comparador.addEventListener(tipo, () => (arrastrando = false)));
 	});
-
-	comparador.addEventListener("pointerdown", (evento) => {
-		arrastrando = true;
-		comparador.setPointerCapture(evento.pointerId);
-		moverA(evento.clientX);
-	});
-	comparador.addEventListener("pointermove", (evento) => {
-		if (arrastrando) moverA(evento.clientX);
-	});
-	["pointerup", "pointercancel"].forEach((tipo) => comparador.addEventListener(tipo, () => (arrastrando = false)));
 }
 
 /* ===== GALERÍA: PARALLAX, MÁSCARA Y LIGHTBOX ===== */
@@ -88,7 +87,8 @@ function iniciarGaleria() {
 
 	items.forEach((item) => {
 		item.addEventListener("click", () => {
-			contenido.textContent = item.querySelector("span").textContent;
+			const img = item.querySelector("img");
+			contenido.innerHTML = `<img src="${item.dataset.grande || img.currentSrc}" alt="${img.alt}"><p class="lightbox-pie">${img.alt}</p>`;
 			lightbox.hidden = false;
 		});
 	});

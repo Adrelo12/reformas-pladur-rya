@@ -164,8 +164,30 @@ function iniciarProceso() {
 	});
 }
 
+/* ===== VIDEO DE FONDO DEL PASO "03 MONTAJE": solo se carga cerca de la pantalla ===== */
+function iniciarVideoProceso() {
+	const contenedor = document.querySelector("[data-video-fondo]");
+	const video = contenedor?.querySelector("video");
+	if (!contenedor || !video || prefiereMenosMovimiento) return; // reduced-motion: se queda con el poster
+
+	const observador = new IntersectionObserver(
+		(entradas) => {
+			entradas.forEach((entrada) => {
+				if (!entrada.isIntersecting) return;
+				video.src = video.dataset.src;
+				video.load();
+				video.play().catch(() => {});
+				observador.unobserve(contenedor);
+			});
+		},
+		{ rootMargin: "200px" }
+	);
+	observador.observe(contenedor);
+}
+
 export function iniciarSeccionesFase2() {
 	iniciarMarquesina();
 	iniciarServiciosHorizontal();
 	iniciarProceso();
+	iniciarVideoProceso();
 }

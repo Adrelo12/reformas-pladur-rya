@@ -88,7 +88,7 @@ function iniciarHuecoTexto(escenaHero) {
 	document.fonts?.ready.then(medirTamanoNatural);
 	window.addEventListener("resize", medirTamanoNatural);
 
-	escenaHero.registrarProyeccion(({ centroX, centroY, ancho, anchoContenedor }) => {
+	escenaHero.registrarProyeccion(({ centroX, centroY, ancho, alto, anchoContenedor }) => {
 		if (!anchoNatural) return;
 		const minimo = esMovil ? MINIMO_NOMBRE_MOVIL : MINIMO_NOMBRE_ESCRITORIO;
 		const escalaMinima = minimo / FUENTE_NOMBRE_DISENO;
@@ -98,8 +98,10 @@ function iniciarHuecoTexto(escenaHero) {
 		const espacioMitad = Math.min(centroX, anchoContenedor - centroX) * 0.92;
 		const escalaMaxima = (espacioMitad * 2) / anchoNatural;
 
-		let escala = Math.max(ancho / anchoNatural, escalaMinima);
-		escala = Math.min(escala, escalaMaxima);
+		// cabe tanto a lo ancho como a lo alto del hueco (antes solo miraba el ancho
+		// y el texto se salia por arriba del mueble)
+		let escala = Math.min(ancho / anchoNatural, alto / altoNatural, escalaMaxima);
+		escala = Math.max(escala, escalaMinima);
 
 		const x = centroX - (anchoNatural * escala) / 2;
 		const y = centroY - (altoNatural * escala) / 2;

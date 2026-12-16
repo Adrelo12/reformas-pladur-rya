@@ -19,6 +19,7 @@
   },
   "homepage": "https://github.com/Adrelo12/reformas-pladur-rya#readme",
   "devDependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
     "sharp": "^0.35.6"
   }
 }

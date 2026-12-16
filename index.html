@@ -59,7 +59,7 @@
 
 		<!-- ===== HERO 3D: "LA PARED QUE SE CONSTRUYE SOLA" ===== -->
 		<section class="seccion-hero-pin" id="hero">
-			<div class="hero-vista" data-fondo="oscuro">
+			<div class="hero-vista" data-fondo="claro">
 				<div class="hero-escena" id="hero-canvas"></div>
 				<div class="hero-vineta" aria-hidden="true"></div>
 				<div class="hueco-texto" id="hueco-texto">
@@ -103,8 +103,8 @@
 						<line x1="24" y1="24" x2="24" y2="30"/>
 						<line x1="34" y1="24" x2="34" y2="30"/>
 					</svg>
-					<h3>Falsos techos con LED</h3>
-					<p>Techos técnicos de pladur con iluminación LED integrada para un acabado limpio y moderno.</p>
+					<h3>Falsos techos, foseados y curvos</h3>
+					<p>Techos técnicos de pladur con foseados, formas curvas e iluminación LED integrada para un acabado limpio y moderno.</p>
 				</article>
 
 				<article class="tarjeta-servicio">
@@ -113,8 +113,8 @@
 						<line x1="8" y1="18" x2="40" y2="18"/>
 						<line x1="8" y1="30" x2="40" y2="30"/>
 					</svg>
-					<h3>Muebles y estanterías</h3>
-					<p>Mobiliario y estanterías de pladur a medida, integrados en la obra.</p>
+					<h3>Muebles, librerías y arcos</h3>
+					<p>Muebles de TV, librerías, arcos y hornacinas de pladur a medida, integrados en la obra.</p>
 				</article>
 
 				<article class="tarjeta-servicio">
@@ -157,7 +157,11 @@
 					<h3>Presupuesto sin compromiso</h3>
 					<p>Presupuesto claro y detallado, sin letra pequeña, antes de empezar la obra.</p>
 				</div>
-				<div class="proceso-paso">
+				<div class="proceso-paso proceso-paso-video" data-video-fondo>
+					<div class="proceso-video-capa" aria-hidden="true">
+						<video class="proceso-video" muted loop playsinline preload="none" poster="img/obras/video-estructura-techo-poster.webp" data-src="img/obras/video-estructura-techo.mp4"></video>
+						<div class="proceso-video-oscurecido"></div>
+					</div>
 					<span class="proceso-numero">03</span>
 					<h3>Montaje</h3>
 					<p>Perfiles, placas, juntas y acabados, con los plazos acordados contigo.</p>
@@ -171,38 +175,89 @@
 		</section>
 
 		<!-- ===== ANTES / DESPUÉS ===== -->
-		<!-- TODO: sustituir los placeholders por fotos reales de obras (antes.jpg / despues.jpg) -->
 		<section class="seccion-antes-despues" id="antes-despues">
 			<h2 class="titulo-seccion">Antes y después</h2>
 
-			<div class="comparador" data-comparador>
-				<div class="comparador-capa comparador-despues">
-					<span class="comparador-etiqueta">DESPUÉS</span>
-					<span class="comparador-aviso">// TODO: foto real</span>
+			<div class="comparador-grupo">
+				<h3 class="comparador-titulo">Marco tallado integrado en pladur</h3>
+				<div class="comparador" data-comparador>
+					<div class="comparador-capa comparador-despues">
+						<img src="img/obras/marco-tallado-placas-600.webp" srcset="img/obras/marco-tallado-placas-600.webp 600w, img/obras/marco-tallado-placas.webp 1600w" sizes="(max-width: 900px) 92vw, 900px" alt="Marco de madera tallada con el hueco de pladur ya cerrado y las placas terminadas" loading="lazy">
+						<span class="comparador-etiqueta">PLADUR MONTADO</span>
+					</div>
+					<div class="comparador-capa comparador-antes">
+						<img src="img/obras/marco-tallado-estructura-600.webp" srcset="img/obras/marco-tallado-estructura-600.webp 600w, img/obras/marco-tallado-estructura.webp 1600w" sizes="(max-width: 900px) 92vw, 900px" alt="Estructura metálica de pladur antes de cerrar el hueco del marco tallado" loading="lazy">
+						<span class="comparador-etiqueta">ESTRUCTURA</span>
+					</div>
+					<div class="comparador-manija">
+						<span class="comparador-manija-flechas">↔</span>
+					</div>
 				</div>
-				<div class="comparador-capa comparador-antes">
-					<span class="comparador-etiqueta">ANTES</span>
-					<span class="comparador-aviso">// TODO: foto real</span>
+			</div>
+
+			<div class="comparador-grupo">
+				<h3 class="comparador-titulo">Falso techo curvo</h3>
+				<div class="comparador" data-comparador>
+					<div class="comparador-capa comparador-despues">
+						<img src="img/obras/techo-curvo-placas-600.webp" srcset="img/obras/techo-curvo-placas-600.webp 600w, img/obras/techo-curvo-placas.webp 1600w" sizes="(max-width: 900px) 92vw, 900px" alt="Falso techo curvo de pladur con las placas ya instaladas" loading="lazy">
+						<span class="comparador-etiqueta">PLADUR MONTADO</span>
+					</div>
+					<div class="comparador-capa comparador-antes">
+						<img src="img/obras/techo-curvo-estructura-600.webp" srcset="img/obras/techo-curvo-estructura-600.webp 600w, img/obras/techo-curvo-estructura.webp 1600w" sizes="(max-width: 900px) 92vw, 900px" alt="Estructura metálica del falso techo curvo antes de colocar las placas" loading="lazy">
+						<span class="comparador-etiqueta">ESTRUCTURA</span>
+					</div>
+					<div class="comparador-manija">
+						<span class="comparador-manija-flechas">↔</span>
+					</div>
 				</div>
-				<div class="comparador-manija">
-					<span class="comparador-manija-flechas">↔</span>
+			</div>
+
+			<div class="comparador-grupo">
+				<h3 class="comparador-titulo">Arcos de pladur</h3>
+				<div class="comparador" data-comparador>
+					<div class="comparador-capa comparador-despues">
+						<img src="img/obras/arcos-focos-600.webp" srcset="img/obras/arcos-focos-600.webp 600w, img/obras/arcos-focos.webp 1600w" sizes="(max-width: 900px) 92vw, 900px" alt="Arcos de pladur terminados, con focos empotrados" loading="lazy">
+						<span class="comparador-etiqueta">PLADUR MONTADO</span>
+					</div>
+					<div class="comparador-capa comparador-antes">
+						<img src="img/obras/arcos-placas-600.webp" srcset="img/obras/arcos-placas-600.webp 600w, img/obras/arcos-placas.webp 1600w" sizes="(max-width: 900px) 92vw, 900px" alt="Arcos de pladur recién montados, antes de los focos y el acabado" loading="lazy">
+						<span class="comparador-etiqueta">ESTRUCTURA</span>
+					</div>
+					<div class="comparador-manija">
+						<span class="comparador-manija-flechas">↔</span>
+					</div>
 				</div>
 			</div>
 		</section>
 
 		<!-- ===== GALERÍA DE OBRAS ===== -->
-		<!-- TODO: sustituir cada .galeria-item por una foto real de obra -->
 		<section class="seccion-galeria" id="galeria">
 			<h2 class="titulo-seccion">Galería de obras</h2>
 			<div class="galeria-rejilla">
-				<button class="galeria-item galeria-item-alta" data-velocidad="0.1" type="button"><span>Obra 01 // TODO</span></button>
-				<button class="galeria-item galeria-item-media" data-velocidad="0.25" type="button"><span>Obra 02 // TODO</span></button>
-				<button class="galeria-item galeria-item-baja" data-velocidad="0.05" type="button"><span>Obra 03 // TODO</span></button>
-				<button class="galeria-item galeria-item-media" data-velocidad="0.2" type="button"><span>Obra 04 // TODO</span></button>
-				<button class="galeria-item galeria-item-alta" data-velocidad="0.08" type="button"><span>Obra 05 // TODO</span></button>
-				<button class="galeria-item galeria-item-baja" data-velocidad="0.22" type="button"><span>Obra 06 // TODO</span></button>
-				<button class="galeria-item galeria-item-media" data-velocidad="0.12" type="button"><span>Obra 07 // TODO</span></button>
-				<button class="galeria-item galeria-item-alta" data-velocidad="0.18" type="button"><span>Obra 08 // TODO</span></button>
+				<button class="galeria-item galeria-item-alta" data-velocidad="0.1" data-grande="img/obras/techo-foseado-salon.webp" type="button">
+					<img src="img/obras/techo-foseado-salon-600.webp" srcset="img/obras/techo-foseado-salon-600.webp 600w, img/obras/techo-foseado-salon.webp 1600w" sizes="(max-width: 900px) 45vw, 260px" alt="Falso techo con foseado de pladur en un salón, Sevilla" loading="lazy">
+				</button>
+				<button class="galeria-item galeria-item-media" data-velocidad="0.25" data-grande="img/obras/techo-curvo-placas.webp" type="button">
+					<img src="img/obras/techo-curvo-placas-600.webp" srcset="img/obras/techo-curvo-placas-600.webp 600w, img/obras/techo-curvo-placas.webp 1600w" sizes="(max-width: 900px) 45vw, 260px" alt="Falso techo curvo de pladur ya placado" loading="lazy">
+				</button>
+				<button class="galeria-item galeria-item-baja" data-velocidad="0.05" data-grande="img/obras/libreria-pladur.webp" type="button">
+					<img src="img/obras/libreria-pladur-600.webp" srcset="img/obras/libreria-pladur-600.webp 600w, img/obras/libreria-pladur.webp 1600w" sizes="(max-width: 900px) 45vw, 260px" alt="Librería de pladur a medida con baldas" loading="lazy">
+				</button>
+				<button class="galeria-item galeria-item-media" data-velocidad="0.2" data-grande="img/obras/mueble-tv-huecos.webp" type="button">
+					<img src="img/obras/mueble-tv-huecos-600.webp" srcset="img/obras/mueble-tv-huecos-600.webp 600w, img/obras/mueble-tv-huecos.webp 1600w" sizes="(max-width: 900px) 45vw, 260px" alt="Mueble de televisión de pladur con huecos empotrados" loading="lazy">
+				</button>
+				<button class="galeria-item galeria-item-alta" data-velocidad="0.08" data-grande="img/obras/tabique-doble-altura.webp" type="button">
+					<img src="img/obras/tabique-doble-altura-600.webp" srcset="img/obras/tabique-doble-altura-600.webp 600w, img/obras/tabique-doble-altura.webp 1600w" sizes="(max-width: 900px) 45vw, 260px" alt="Tabique de pladur de doble altura en construcción" loading="lazy">
+				</button>
+				<button class="galeria-item galeria-item-baja" data-velocidad="0.22" data-grande="img/obras/arcos-focos.webp" type="button">
+					<img src="img/obras/arcos-focos-600.webp" srcset="img/obras/arcos-focos-600.webp 600w, img/obras/arcos-focos.webp 1600w" sizes="(max-width: 900px) 45vw, 260px" alt="Arcos de pladur terminados con focos empotrados" loading="lazy">
+				</button>
+				<button class="galeria-item galeria-item-media" data-velocidad="0.12" data-grande="img/obras/ventana-circular.webp" type="button">
+					<img src="img/obras/ventana-circular-600.webp" srcset="img/obras/ventana-circular-600.webp 600w, img/obras/ventana-circular.webp 1600w" sizes="(max-width: 900px) 45vw, 260px" alt="Hueco circular de pladur enmarcando una ventana" loading="lazy">
+				</button>
+				<button class="galeria-item galeria-item-alta" data-velocidad="0.18" data-grande="img/obras/marco-tallado-placas.webp" type="button">
+					<img src="img/obras/marco-tallado-placas-600.webp" srcset="img/obras/marco-tallado-placas-600.webp 600w, img/obras/marco-tallado-placas.webp 1600w" sizes="(max-width: 900px) 45vw, 260px" alt="Marco de madera tallada integrado en un hueco de pladur" loading="lazy">
+				</button>
 			</div>
 			<div class="lightbox" data-lightbox role="dialog" aria-modal="true" aria-label="Foto de la obra" hidden>
 				<button class="lightbox-cerrar" data-lightbox-cerrar type="button" aria-label="Cerrar">✕</button>
