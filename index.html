@@ -83,11 +83,14 @@
 		</section>
 
 		<!-- ===== SERVICIOS: SCROLL HORIZONTAL ===== -->
-		<section class="seccion-servicios" id="servicios">
+		<section class="seccion-servicios" id="servicios" data-fondo="oscuro">
 			<h2 class="titulo-seccion">Nuestros servicios</h2>
 			<div class="servicios-pista">
 
 				<article class="tarjeta-servicio">
+					<div class="tarjeta-servicio-foto">
+						<img src="img/obras/tabique-doble-altura-600.webp" alt="" loading="lazy">
+					</div>
 					<svg class="tarjeta-servicio-icono" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 						<rect x="8" y="6" width="14" height="36" rx="1"/>
 						<rect x="26" y="6" width="14" height="36" rx="1"/>
@@ -97,6 +100,9 @@
 				</article>
 
 				<article class="tarjeta-servicio">
+					<div class="tarjeta-servicio-foto">
+						<img src="img/obras/techo-foseado-salon-600.webp" alt="" loading="lazy">
+					</div>
 					<svg class="tarjeta-servicio-icono" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 						<rect x="6" y="10" width="36" height="8" rx="1"/>
 						<line x1="14" y1="24" x2="14" y2="30"/>
@@ -108,6 +114,9 @@
 				</article>
 
 				<article class="tarjeta-servicio">
+					<div class="tarjeta-servicio-foto">
+						<img src="img/obras/mueble-tv-huecos-600.webp" alt="" loading="lazy">
+					</div>
 					<svg class="tarjeta-servicio-icono" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 						<rect x="8" y="6" width="32" height="36" rx="1"/>
 						<line x1="8" y1="18" x2="40" y2="18"/>
@@ -118,6 +127,9 @@
 				</article>
 
 				<article class="tarjeta-servicio">
+					<div class="tarjeta-servicio-foto">
+						<img src="img/obras/aislamiento-entre-perfiles-600.webp" alt="" loading="lazy">
+					</div>
 					<svg class="tarjeta-servicio-icono" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 						<path d="M20 6v20a4 4 0 1 0 8 0V6"/>
 						<line x1="16" y1="12" x2="20" y2="12"/>
@@ -128,6 +140,9 @@
 				</article>
 
 				<article class="tarjeta-servicio">
+					<div class="tarjeta-servicio-foto">
+						<img src="img/obras/marco-tallado-placas-600.webp" alt="" loading="lazy">
+					</div>
 					<svg class="tarjeta-servicio-icono" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 						<path d="M8 40 28 20"/>
 						<path d="M26 10 38 22 32 28 20 16Z"/>
@@ -140,7 +155,7 @@
 		</section>
 
 		<!-- ===== CÓMO TRABAJAMOS ===== -->
-		<section class="seccion-proceso" id="como-trabajamos">
+		<section class="seccion-proceso" id="como-trabajamos" data-fondo="claro">
 			<h2 class="titulo-seccion">Cómo trabajamos</h2>
 			<div class="proceso-contenedor">
 				<svg class="proceso-linea" viewBox="0 0 2 100" preserveAspectRatio="none">
@@ -174,7 +189,7 @@
 			</div>
 		</section>
 
-		<!-- ===== ANTES / DESPUÉS ===== -->
+		<!-- TODO: volver a poner cuando haya fotos de obras terminadas
 		<section class="seccion-antes-despues" id="antes-despues">
 			<h2 class="titulo-seccion">Antes y después</h2>
 
@@ -229,44 +244,116 @@
 				</div>
 			</div>
 		</section>
+		-->
 
-		<!-- ===== GALERÍA DE OBRAS ===== -->
+		<!-- ===== GALERÍA DE OBRAS: UN CARRUSEL POR TIPO DE TRABAJO ===== -->
 		<section class="seccion-galeria" id="galeria">
 			<h2 class="titulo-seccion">Galería de obras</h2>
-			<div class="galeria-rejilla">
-				<button class="galeria-item galeria-item-alta" data-velocidad="0.1" data-grande="img/obras/techo-foseado-salon.webp" type="button">
-					<img src="img/obras/techo-foseado-salon-600.webp" srcset="img/obras/techo-foseado-salon-600.webp 600w, img/obras/techo-foseado-salon.webp 1600w" sizes="(max-width: 900px) 45vw, 260px" alt="Falso techo con foseado de pladur en un salón, Sevilla" loading="lazy">
-				</button>
-				<button class="galeria-item galeria-item-media" data-velocidad="0.25" data-grande="img/obras/techo-curvo-placas.webp" type="button">
-					<img src="img/obras/techo-curvo-placas-600.webp" srcset="img/obras/techo-curvo-placas-600.webp 600w, img/obras/techo-curvo-placas.webp 1600w" sizes="(max-width: 900px) 45vw, 260px" alt="Falso techo curvo de pladur ya placado" loading="lazy">
-				</button>
-				<button class="galeria-item galeria-item-baja" data-velocidad="0.05" data-grande="img/obras/libreria-pladur.webp" type="button">
-					<img src="img/obras/libreria-pladur-600.webp" srcset="img/obras/libreria-pladur-600.webp 600w, img/obras/libreria-pladur.webp 1600w" sizes="(max-width: 900px) 45vw, 260px" alt="Librería de pladur a medida con baldas" loading="lazy">
-				</button>
-				<button class="galeria-item galeria-item-media" data-velocidad="0.2" data-grande="img/obras/mueble-tv-huecos.webp" type="button">
-					<img src="img/obras/mueble-tv-huecos-600.webp" srcset="img/obras/mueble-tv-huecos-600.webp 600w, img/obras/mueble-tv-huecos.webp 1600w" sizes="(max-width: 900px) 45vw, 260px" alt="Mueble de televisión de pladur con huecos empotrados" loading="lazy">
-				</button>
-				<button class="galeria-item galeria-item-alta" data-velocidad="0.08" data-grande="img/obras/tabique-doble-altura.webp" type="button">
-					<img src="img/obras/tabique-doble-altura-600.webp" srcset="img/obras/tabique-doble-altura-600.webp 600w, img/obras/tabique-doble-altura.webp 1600w" sizes="(max-width: 900px) 45vw, 260px" alt="Tabique de pladur de doble altura en construcción" loading="lazy">
-				</button>
-				<button class="galeria-item galeria-item-baja" data-velocidad="0.22" data-grande="img/obras/arcos-focos.webp" type="button">
-					<img src="img/obras/arcos-focos-600.webp" srcset="img/obras/arcos-focos-600.webp 600w, img/obras/arcos-focos.webp 1600w" sizes="(max-width: 900px) 45vw, 260px" alt="Arcos de pladur terminados con focos empotrados" loading="lazy">
-				</button>
-				<button class="galeria-item galeria-item-media" data-velocidad="0.12" data-grande="img/obras/ventana-circular.webp" type="button">
-					<img src="img/obras/ventana-circular-600.webp" srcset="img/obras/ventana-circular-600.webp 600w, img/obras/ventana-circular.webp 1600w" sizes="(max-width: 900px) 45vw, 260px" alt="Hueco circular de pladur enmarcando una ventana" loading="lazy">
-				</button>
-				<button class="galeria-item galeria-item-alta" data-velocidad="0.18" data-grande="img/obras/marco-tallado-placas.webp" type="button">
-					<img src="img/obras/marco-tallado-placas-600.webp" srcset="img/obras/marco-tallado-placas-600.webp 600w, img/obras/marco-tallado-placas.webp 1600w" sizes="(max-width: 900px) 45vw, 260px" alt="Marco de madera tallada integrado en un hueco de pladur" loading="lazy">
-				</button>
+
+			<div class="carrusel-grupo" data-revelar data-carrusel>
+				<h3 class="carrusel-titulo">Falsos techos</h3>
+				<div class="carrusel">
+					<button class="carrusel-flecha carrusel-flecha-prev" type="button" aria-label="Anterior">‹</button>
+					<div class="carrusel-pista" data-carrusel-pista>
+						<button class="carrusel-item" type="button" data-grande="img/obras/techo-foseado-salon.webp">
+							<img src="img/obras/techo-foseado-salon-600.webp" srcset="img/obras/techo-foseado-salon-600.webp 600w, img/obras/techo-foseado-salon.webp 1600w" sizes="(max-width: 900px) 80vw, (max-width: 1100px) 45vw, 340px" alt="Falso techo con foseado de pladur en un salón, Sevilla" loading="lazy">
+						</button>
+						<button class="carrusel-item" type="button" data-grande="img/obras/techo-foseado-iluminacion.webp">
+							<img src="img/obras/techo-foseado-iluminacion-600.webp" srcset="img/obras/techo-foseado-iluminacion-600.webp 600w, img/obras/techo-foseado-iluminacion.webp 1600w" sizes="(max-width: 900px) 80vw, (max-width: 1100px) 45vw, 340px" alt="Falso techo con foseado e iluminación empotrada" loading="lazy">
+						</button>
+						<button class="carrusel-item" type="button" data-grande="img/obras/techo-curvo-estructura.webp">
+							<img src="img/obras/techo-curvo-estructura-600.webp" srcset="img/obras/techo-curvo-estructura-600.webp 600w, img/obras/techo-curvo-estructura.webp 1600w" sizes="(max-width: 900px) 80vw, (max-width: 1100px) 45vw, 340px" alt="Estructura metálica de un falso techo curvo de pladur" loading="lazy">
+						</button>
+						<button class="carrusel-item" type="button" data-grande="img/obras/techo-curvo-placas.webp">
+							<img src="img/obras/techo-curvo-placas-600.webp" srcset="img/obras/techo-curvo-placas-600.webp 600w, img/obras/techo-curvo-placas.webp 1600w" sizes="(max-width: 900px) 80vw, (max-width: 1100px) 45vw, 340px" alt="Falso techo curvo de pladur ya placado" loading="lazy">
+						</button>
+						<button class="carrusel-item" type="button" data-grande="img/obras/techo-aislamiento-perfiles.webp">
+							<img src="img/obras/techo-aislamiento-perfiles-600.webp" srcset="img/obras/techo-aislamiento-perfiles-600.webp 600w, img/obras/techo-aislamiento-perfiles.webp 1600w" sizes="(max-width: 900px) 80vw, (max-width: 1100px) 45vw, 340px" alt="Perfiles de un falso techo con lana de aislamiento" loading="lazy">
+						</button>
+						<button class="carrusel-item" type="button" data-grande="img/obras/techo-juntas.webp">
+							<img src="img/obras/techo-juntas-600.webp" srcset="img/obras/techo-juntas-600.webp 600w, img/obras/techo-juntas.webp 1600w" sizes="(max-width: 900px) 80vw, (max-width: 1100px) 45vw, 340px" alt="Juntas de un falso techo de pladur antes de lijar" loading="lazy">
+						</button>
+					</div>
+					<button class="carrusel-flecha carrusel-flecha-next" type="button" aria-label="Siguiente">›</button>
+				</div>
+				<div class="carrusel-puntos" data-carrusel-puntos></div>
 			</div>
+
+			<div class="carrusel-grupo" data-revelar data-carrusel>
+				<h3 class="carrusel-titulo">Muebles y librerías</h3>
+				<div class="carrusel">
+					<button class="carrusel-flecha carrusel-flecha-prev" type="button" aria-label="Anterior">‹</button>
+					<div class="carrusel-pista" data-carrusel-pista>
+						<button class="carrusel-item" type="button" data-grande="img/obras/libreria-pladur.webp">
+							<img src="img/obras/libreria-pladur-600.webp" srcset="img/obras/libreria-pladur-600.webp 600w, img/obras/libreria-pladur.webp 1600w" sizes="(max-width: 900px) 80vw, (max-width: 1100px) 45vw, 340px" alt="Librería de pladur a medida con baldas" loading="lazy">
+						</button>
+						<button class="carrusel-item" type="button" data-grande="img/obras/mueble-estructura-perfiles.webp">
+							<img src="img/obras/mueble-estructura-perfiles-600.webp" srcset="img/obras/mueble-estructura-perfiles-600.webp 600w, img/obras/mueble-estructura-perfiles.webp 1600w" sizes="(max-width: 900px) 80vw, (max-width: 1100px) 45vw, 340px" alt="Estructura de perfiles de un mueble de pladur" loading="lazy">
+						</button>
+						<button class="carrusel-item" type="button" data-grande="img/obras/mueble-tv-huecos.webp">
+							<img src="img/obras/mueble-tv-huecos-600.webp" srcset="img/obras/mueble-tv-huecos-600.webp 600w, img/obras/mueble-tv-huecos.webp 1600w" sizes="(max-width: 900px) 80vw, (max-width: 1100px) 45vw, 340px" alt="Mueble de televisión de pladur con huecos empotrados" loading="lazy">
+						</button>
+						<button class="carrusel-item" type="button" data-grande="img/obras/mueble-tv-exento.webp">
+							<img src="img/obras/mueble-tv-exento-600.webp" srcset="img/obras/mueble-tv-exento-600.webp 600w, img/obras/mueble-tv-exento.webp 1600w" sizes="(max-width: 900px) 80vw, (max-width: 1100px) 45vw, 340px" alt="Mueble de televisión de pladur exento, sin pintar" loading="lazy">
+						</button>
+					</div>
+					<button class="carrusel-flecha carrusel-flecha-next" type="button" aria-label="Siguiente">›</button>
+				</div>
+				<div class="carrusel-puntos" data-carrusel-puntos></div>
+			</div>
+
+			<div class="carrusel-grupo" data-revelar data-carrusel>
+				<h3 class="carrusel-titulo">Arcos y detalles</h3>
+				<div class="carrusel">
+					<button class="carrusel-flecha carrusel-flecha-prev" type="button" aria-label="Anterior">‹</button>
+					<div class="carrusel-pista" data-carrusel-pista>
+						<button class="carrusel-item" type="button" data-grande="img/obras/arcos-placas.webp">
+							<img src="img/obras/arcos-placas-600.webp" srcset="img/obras/arcos-placas-600.webp 600w, img/obras/arcos-placas.webp 1600w" sizes="(max-width: 900px) 80vw, (max-width: 1100px) 45vw, 340px" alt="Arcos de pladur recién montados, antes de los focos y el acabado" loading="lazy">
+						</button>
+						<button class="carrusel-item" type="button" data-grande="img/obras/arcos-focos.webp">
+							<img src="img/obras/arcos-focos-600.webp" srcset="img/obras/arcos-focos-600.webp 600w, img/obras/arcos-focos.webp 1600w" sizes="(max-width: 900px) 80vw, (max-width: 1100px) 45vw, 340px" alt="Arcos de pladur terminados con focos empotrados" loading="lazy">
+						</button>
+						<button class="carrusel-item" type="button" data-grande="img/obras/marco-tallado-estructura.webp">
+							<img src="img/obras/marco-tallado-estructura-600.webp" srcset="img/obras/marco-tallado-estructura-600.webp 600w, img/obras/marco-tallado-estructura.webp 1600w" sizes="(max-width: 900px) 80vw, (max-width: 1100px) 45vw, 340px" alt="Estructura metálica de pladur antes de cerrar el hueco del marco tallado" loading="lazy">
+						</button>
+						<button class="carrusel-item" type="button" data-grande="img/obras/marco-tallado-placas.webp">
+							<img src="img/obras/marco-tallado-placas-600.webp" srcset="img/obras/marco-tallado-placas-600.webp 600w, img/obras/marco-tallado-placas.webp 1600w" sizes="(max-width: 900px) 80vw, (max-width: 1100px) 45vw, 340px" alt="Marco de madera tallada integrado en un hueco de pladur" loading="lazy">
+						</button>
+						<button class="carrusel-item" type="button" data-grande="img/obras/ventana-circular.webp">
+							<img src="img/obras/ventana-circular-600.webp" srcset="img/obras/ventana-circular-600.webp 600w, img/obras/ventana-circular.webp 1600w" sizes="(max-width: 900px) 80vw, (max-width: 1100px) 45vw, 340px" alt="Hueco circular de pladur enmarcando una ventana" loading="lazy">
+						</button>
+					</div>
+					<button class="carrusel-flecha carrusel-flecha-next" type="button" aria-label="Siguiente">›</button>
+				</div>
+				<div class="carrusel-puntos" data-carrusel-puntos></div>
+			</div>
+
+			<div class="carrusel-grupo" data-revelar data-carrusel>
+				<h3 class="carrusel-titulo">Tabiques y aislamiento</h3>
+				<div class="carrusel">
+					<button class="carrusel-flecha carrusel-flecha-prev" type="button" aria-label="Anterior">‹</button>
+					<div class="carrusel-pista" data-carrusel-pista>
+						<button class="carrusel-item" type="button" data-grande="img/obras/tabique-doble-altura.webp">
+							<img src="img/obras/tabique-doble-altura-600.webp" srcset="img/obras/tabique-doble-altura-600.webp 600w, img/obras/tabique-doble-altura.webp 1600w" sizes="(max-width: 900px) 80vw, (max-width: 1100px) 45vw, 340px" alt="Tabique de pladur de doble altura en construcción" loading="lazy">
+						</button>
+						<button class="carrusel-item" type="button" data-grande="img/obras/aislamiento-entre-perfiles.webp">
+							<img src="img/obras/aislamiento-entre-perfiles-600.webp" srcset="img/obras/aislamiento-entre-perfiles-600.webp 600w, img/obras/aislamiento-entre-perfiles.webp 1600w" sizes="(max-width: 900px) 80vw, (max-width: 1100px) 45vw, 340px" alt="Aislamiento de lana mineral entre perfiles de pladur" loading="lazy">
+						</button>
+					</div>
+					<button class="carrusel-flecha carrusel-flecha-next" type="button" aria-label="Siguiente">›</button>
+				</div>
+				<div class="carrusel-puntos" data-carrusel-puntos></div>
+			</div>
+
 			<div class="lightbox" data-lightbox role="dialog" aria-modal="true" aria-label="Foto de la obra" hidden>
 				<button class="lightbox-cerrar" data-lightbox-cerrar type="button" aria-label="Cerrar">✕</button>
+				<button class="lightbox-flecha lightbox-flecha-prev" data-lightbox-prev type="button" aria-label="Foto anterior">‹</button>
 				<div class="lightbox-contenido"></div>
+				<button class="lightbox-flecha lightbox-flecha-next" data-lightbox-next type="button" aria-label="Foto siguiente">›</button>
 			</div>
 		</section>
 
-		<!-- ===== CIFRAS ===== -->
-		<!-- TODO: cuando haya datos reales, rellenar data-cifra-objetivo con el numero y quitar el texto entre [ ] -->
+		<!-- TODO: descomentar cuando haya cifras reales (años, obras, m²)
 		<section class="seccion-cifras" id="cifras">
 			<div class="rejilla-cifras">
 				<div class="cifra">
@@ -283,6 +370,7 @@
 				</div>
 			</div>
 		</section>
+		-->
 
 		<!-- ===== ZONA DE TRABAJO ===== -->
 		<section class="seccion-zona" id="zona" data-fondo="oscuro">
@@ -369,7 +457,9 @@
 	{
 		"imports": {
 			"three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
-			"three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+			"three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+			"three-mesh-bvh": "https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.10.1/src/index.js",
+			"three-bvh-csg": "https://cdn.jsdelivr.net/npm/three-bvh-csg@0.0.19/src/index.js"
 		}
 	}
 	</script>

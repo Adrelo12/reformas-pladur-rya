@@ -117,7 +117,7 @@ function iniciarHero() {
 	const textoHueco = document.getElementById("hueco-texto");
 
 	if (prefiereMenosMovimiento) {
-		escenaHero.actualizarDesdeScroll({ esqueleto: 1, placas: 1, juntas: 0, pintura: 1, luces: 1 }, 1);
+		escenaHero.actualizarDesdeScroll({ esqueleto: 1, placas: 1, pintura: 1, luces: 1 }, 1);
 		if (textoHueco) {
 			textoHueco.style.opacity = 1;
 			textoHueco.classList.add("hueco-texto-pintado");
@@ -135,10 +135,9 @@ function iniciarHero() {
 			const p = self.progress;
 			escenaHero.actualizarDesdeScroll(
 				{
-					esqueleto: mapaRango(p, 0, 0.22),
-					placas: mapaRango(p, 0.2, 0.48),
-					juntas: mapaRango(p, 0.44, 0.55),
-					pintura: mapaRango(p, 0.52, 0.7),
+					esqueleto: mapaRango(p, 0, 0.2),
+					placas: mapaRango(p, 0.18, 0.55),
+					pintura: mapaRango(p, 0.5, 0.7),
 					luces: mapaRango(p, 0.78, 1),
 				},
 				p

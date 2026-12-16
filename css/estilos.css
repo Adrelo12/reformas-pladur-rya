@@ -183,6 +183,9 @@ body {
 
 .cabecera-telefono-menu { display: none; }
 
+/* la cabecera fija no debe tapar el titulo de la seccion al llegar por enlace/ancla */
+main > section[id] { scroll-margin-top: 90px; }
+
 /* ===== MENÚ HAMBURGUESA (movil) ===== */
 .menu-boton {
 	display: none;
@@ -293,13 +296,13 @@ body.fondo-claro .menu-boton span { background: var(--color-negro); }
 	font-size: 12px;
 	letter-spacing: 2px;
 	text-transform: uppercase;
-	color: var(--color-texto-suave);
+	color: #5a5a5a; /* la escena del hero es clara, hace falta texto oscuro */
 }
 
 .hero-scroll-linea {
 	width: 1px;
 	height: 40px;
-	background: var(--color-texto-suave);
+	background: #5a5a5a;
 }
 
 /* ===== TÍTULOS DE SECCIÓN ===== */
@@ -330,7 +333,7 @@ body.fondo-claro .menu-boton span { background: var(--color-negro); }
 	font-size: 56px;
 	text-transform: uppercase;
 	white-space: nowrap;
-	color: var(--color-yeso);
+	/* sin color propio: hereda el del fondo activo (la seccion no tiene fondo propio) */
 }
 
 /* ===== SERVICIOS: SCROLL HORIZONTAL ===== */
@@ -344,6 +347,9 @@ body.fondo-claro .menu-boton span { background: var(--color-negro); }
 	justify-content: center;
 	background: #232323;
 }
+
+/* fondo siempre oscuro, pase lo que pase con el tema de la seccion anterior */
+.seccion-servicios .titulo-seccion { color: var(--color-yeso); }
 
 .servicios-pista {
 	display: flex;
@@ -364,6 +370,23 @@ body.fondo-claro .menu-boton span { background: var(--color-negro); }
 	will-change: transform;
 }
 
+.tarjeta-servicio-foto {
+	position: relative;
+	margin: -36px -28px 24px;
+	height: 160px;
+	overflow: hidden;
+	border-radius: 16px 16px 0 0;
+}
+
+.tarjeta-servicio-foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.tarjeta-servicio-foto::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(180deg, rgba(10, 10, 10, 0.1), rgba(10, 10, 10, 0.5));
+}
+
 .tarjeta-servicio-icono {
 	width: 48px;
 	height: 48px;
@@ -374,10 +397,11 @@ body.fondo-claro .menu-boton span { background: var(--color-negro); }
 .tarjeta-servicio h3 {
 	font-size: 22px;
 	margin-bottom: 12px;
+	color: var(--color-yeso);
 }
 
 .tarjeta-servicio p {
-	color: var(--color-texto-suave);
+	color: #d8d4cc;
 	font-size: 15px;
 	line-height: 1.5;
 }
@@ -431,7 +455,7 @@ body.fondo-claro .menu-boton span { background: var(--color-negro); }
 .proceso-paso h3 { font-size: 24px; margin-bottom: 10px; }
 
 .proceso-paso p {
-	color: var(--color-texto-suave);
+	color: #4a4a4a;
 	font-size: 15px;
 	line-height: 1.5;
 	max-width: 460px;
@@ -545,43 +569,107 @@ body.fondo-claro .menu-boton span { background: var(--color-negro); }
 	font-size: 18px;
 }
 
-/* ===== GALERÍA ===== */
+/* ===== GALERÍA: UN CARRUSEL POR TIPO DE TRABAJO ===== */
 .seccion-galeria {
 	padding: 140px 20px;
 }
 
-.galeria-rejilla {
-	columns: 3 260px;
-	column-gap: 20px;
-	max-width: 1100px;
-	margin: 0 auto;
+.carrusel-grupo {
+	max-width: 1180px;
+	margin: 0 auto 70px;
+	opacity: 0;
+	transform: translateY(30px);
 }
 
-.galeria-item {
-	position: relative;
-	display: block;
-	width: 100%;
-	margin-bottom: 20px;
-	border: none;
-	border-radius: 12px;
-	padding: 0;
+.carrusel-grupo:last-child { margin-bottom: 0; }
+
+.carrusel-titulo {
+	font-size: 22px;
+	margin: 0 0 20px 20px;
+}
+
+.carrusel { position: relative; }
+
+.carrusel-pista {
+	display: flex;
+	gap: 20px;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scroll-behavior: smooth;
+	-webkit-overflow-scrolling: touch;
+	scrollbar-width: none;
+	padding: 0 20px;
+	cursor: grab;
+	user-select: none;
+}
+
+.carrusel-pista.carrusel-arrastrando { cursor: grabbing; scroll-snap-type: none; }
+
+.carrusel-pista::-webkit-scrollbar { display: none; }
+
+.carrusel-item {
+	flex: 0 0 calc((100% - 40px) / 3);
+	scroll-snap-align: start;
+	aspect-ratio: 4 / 5;
+	border-radius: 14px;
 	overflow: hidden;
-	break-inside: avoid;
-	background: var(--color-perfil);
+	border: none;
+	padding: 0;
 	cursor: pointer;
-	clip-path: inset(100% 0 0 0);
+	background: var(--color-perfil);
 }
 
-.galeria-item img {
+.carrusel-item img {
 	display: block;
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
+	pointer-events: none;
+	-webkit-user-drag: none;
 }
 
-.galeria-item-alta { height: 340px; }
-.galeria-item-media { height: 260px; }
-.galeria-item-baja { height: 190px; }
+.carrusel-flecha {
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	z-index: 2;
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	border: none;
+	background: rgba(10, 10, 10, 0.6);
+	color: var(--color-yeso);
+	font-size: 20px;
+	line-height: 1;
+	cursor: pointer;
+	backdrop-filter: blur(3px);
+}
+
+.carrusel-flecha-prev { left: -4px; }
+.carrusel-flecha-next { right: -4px; }
+
+.carrusel-puntos {
+	display: flex;
+	justify-content: center;
+	gap: 8px;
+	margin-top: 18px;
+}
+
+.carrusel-punto {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	border: none;
+	padding: 0;
+	background: var(--color-perfil);
+	cursor: pointer;
+}
+
+.carrusel-punto-activo { background: var(--color-acento); }
+
+@media (max-width: 1100px) {
+	.carrusel-item { flex-basis: calc((100% - 20px) / 2); }
+}
 
 /* ===== LIGHTBOX ===== */
 .lightbox {
@@ -631,6 +719,30 @@ body.fondo-claro .menu-boton span { background: var(--color-negro); }
 	color: var(--color-yeso);
 	font-size: 18px;
 	cursor: pointer;
+}
+
+.lightbox-flecha {
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 52px;
+	height: 52px;
+	border-radius: 50%;
+	border: 1px solid var(--color-yeso);
+	background: none;
+	color: var(--color-yeso);
+	font-size: 24px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.lightbox-flecha-prev { left: 20px; }
+.lightbox-flecha-next { right: 20px; }
+
+@media (max-width: 900px) {
+	.lightbox-flecha { width: 44px; height: 44px; }
+	.lightbox-flecha-prev { left: 8px; }
+	.lightbox-flecha-next { right: 8px; }
 }
 
 /* ===== CIFRAS ===== */
@@ -892,9 +1004,10 @@ body.fondo-claro .cabecera-telefono {
 .pie {
 	text-align: center;
 	padding: 50px 20px;
-	color: var(--color-texto-suave);
+	background: var(--color-yeso); /* fondo propio: el contraste no depende de si el body ya cambio de tema */
+	color: #5a5a5a;
 	font-size: 14px;
-	border-top: 1px solid rgba(242, 240, 235, 0.12);
+	border-top: 1px solid rgba(42, 42, 42, 0.12);
 }
 
 .pie-logo {
@@ -929,6 +1042,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
 	.hero-lema { font-size: 20px; }
 	.hero-zona { font-size: 18px; }
 	.cabecera { padding: 16px 20px; }
+	main > section[id] { scroll-margin-top: 68px; }
 	.cabecera-telefono-fija { display: none; }
 	.menu-boton { display: flex; }
 
@@ -987,7 +1101,11 @@ html, body { max-width: 100%; overflow-x: hidden; }
 
 	.rejilla-cifras { grid-template-columns: 1fr; gap: 28px; }
 
-	.galeria-rejilla { columns: 1; }
+	/* movil: 1 foto visible y un trocito de la siguiente, para que se note que desliza */
+	.carrusel-item { flex-basis: 82%; }
+	.carrusel-titulo { margin-left: 4px; }
+	.carrusel-pista { padding: 0 4px; }
+	.carrusel-flecha { display: none; }
 
 	.contacto-titulo { font-size: 30px; }
 	.comparador-manija-flechas { width: 48px; height: 48px; }

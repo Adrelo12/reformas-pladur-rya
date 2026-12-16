@@ -32,6 +32,15 @@
         ],
         "createdAt": "2026-12-10T22:54:21.053Z",
         "reason": "texto de la marquesina fluye a ras del borde a propósito, es una cinta de scroll continuo, no un bloque estático"
+      },
+      {
+        "rule": "clipped-overflow-container",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-16T21:26:12.102Z",
+        "reason": "false positive: overflow-hidden on html/body does not clip position:fixed descendants (header, lightbox, whatsapp button) per CSS spec, since none of these ancestors create a new containing block (no transform/filter/perspective); confirmed visually in-browser across many scroll states"
       }
     ]
   }

@@ -5,13 +5,12 @@ import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { SAOPass } from "three/addons/postprocessing/SAOPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { Brush, Evaluator, SUBTRACTION } from "three-bvh-csg";
 
 const COLOR_GALVANIZADO = 0xc9cdd1;
 const COLOR_PLACA_CRUDA = 0xdcd6c8;
 const COLOR_PLACA_PINTADA = 0xf4f2ee;
 const COLOR_PARED_SALA = 0xe6e1d8;
-const COLOR_HUECO_INTERIOR = 0xd9d2c4;
-const COLOR_CINTA = 0xfbfaf6;
 const COLOR_LED = 0xd6a814;
 const COLOR_FONDO = 0xe6e1d8;
 
@@ -66,35 +65,37 @@ function crearTexturaTarima() {
 	canvas.width = w;
 	canvas.height = h;
 	const ctx = canvas.getContext("2d");
-	const alturaLama = 86;
-	for (let fila = 0; fila < h / alturaLama; fila++) {
-		const desfase = (fila % 2) * 130;
-		for (let x = -130; x < w; x += 260) {
-			const tono = 150 + Math.round((Math.random() - 0.5) * 20);
-			ctx.fillStyle = `rgb(${tono},${tono},${tono + 2})`;
-			ctx.fillRect(x + desfase, fila * alturaLama, 254, alturaLama - 3);
 
-			// veta longitudinal, suave, a lo largo de la lama (no manchas sueltas)
-			ctx.globalAlpha = 0.09;
+	// base un poco mas oscura: los huecos de 2px entre lamas se ven como junta fina,
+	// no como una linea negra marcada
+	ctx.fillStyle = "rgb(132,131,129)";
+	ctx.fillRect(0, 0, w, h);
+
+	const alturaLama = 100;
+	const anchoLama = 480;
+	for (let fila = 0; fila < Math.ceil(h / alturaLama); fila++) {
+		const desfase = (fila % 2) * (anchoLama / 2);
+		for (let x = -anchoLama; x < w + anchoLama; x += anchoLama) {
+			const tono = 154 + Math.round((Math.random() - 0.5) * 14);
+			ctx.fillStyle = `rgb(${tono},${tono},${tono + 2})`;
+			ctx.fillRect(x + desfase + 2, fila * alturaLama + 2, anchoLama - 3, alturaLama - 3);
+
+			// veta longitudinal muy suave, a lo largo de la lama
+			ctx.globalAlpha = 0.06;
 			ctx.strokeStyle = "#000000";
-			for (let v = 0; v < 3; v++) {
-				const y = fila * alturaLama + 6 + Math.random() * (alturaLama - 12);
+			for (let v = 0; v < 2; v++) {
+				const y = fila * alturaLama + 10 + Math.random() * (alturaLama - 20);
 				ctx.beginPath();
-				ctx.moveTo(x + desfase, y);
-				ctx.lineTo(x + desfase + 254, y + (Math.random() - 0.5) * 8);
+				ctx.moveTo(x + desfase + 4, y);
+				ctx.lineTo(x + desfase + anchoLama - 4, y + (Math.random() - 0.5) * 6);
 				ctx.stroke();
 			}
 			ctx.globalAlpha = 1;
 		}
-		ctx.strokeStyle = "rgba(0,0,0,0.25)";
-		ctx.beginPath();
-		ctx.moveTo(0, fila * alturaLama);
-		ctx.lineTo(w, fila * alturaLama);
-		ctx.stroke();
 	}
 	const textura = new THREE.CanvasTexture(canvas);
 	textura.wrapS = textura.wrapT = THREE.RepeatWrapping;
-	textura.repeat.set(2.6, 2.6);
+	textura.repeat.set(1.7, 1.7);
 	return textura;
 }
 
@@ -132,73 +133,42 @@ function crearTexturaHaz() {
 	return new THREE.CanvasTexture(canvas);
 }
 
-/* ===== PERFIL METALICO EN C ===== */
-function perfilC(ancho, alto, grosor) {
-	const forma = new THREE.Shape();
-	forma.moveTo(0, alto);
-	forma.lineTo(0, 0);
-	forma.lineTo(ancho, 0);
-	forma.lineTo(ancho, alto);
-	forma.lineTo(ancho - grosor, alto);
-	forma.lineTo(ancho - grosor, grosor);
-	forma.lineTo(grosor, grosor);
-	forma.lineTo(grosor, alto);
-	forma.closePath();
-	return forma;
-}
-
-function crearGeometriaPerfil(ancho, alturaPerfil, grosor, longitud) {
-	const geometria = new THREE.ExtrudeGeometry(perfilC(ancho, alturaPerfil, grosor), {
-		depth: longitud,
-		bevelEnabled: false,
-		curveSegments: 1,
-	});
-	geometria.translate(-ancho / 2, 0, 0);
-	return geometria;
-}
-
-/* ===== PLACA DE PLADUR CON CANTO BISELADO ===== */
-function crearGeometriaPlaca(ancho, alto, grosor) {
-	const mitad = grosor / 2;
-	const bisel = Math.min(0.03, ancho / 6, alto / 6);
-	const forma = new THREE.Shape();
-	forma.moveTo(0, 0);
-	forma.lineTo(bisel, mitad);
-	forma.lineTo(ancho - bisel, mitad);
-	forma.lineTo(ancho, 0);
-	forma.lineTo(ancho - bisel, -mitad);
-	forma.lineTo(bisel, -mitad);
-	forma.closePath();
-	const geometria = new THREE.ExtrudeGeometry(forma, { depth: alto, bevelEnabled: false, curveSegments: 1 });
-	geometria.rotateX(-Math.PI / 2);
-	geometria.translate(-ancho / 2, 0, 0);
-	return geometria;
-}
-
-/* ===== DEFINICION DEL MUEBLE: segmentos que se montan ===== */
-// cada segmento es una placa independiente (centro x,y + ancho,alto), fondo comun
-const SEGMENTOS = [
-	{ id: "pilarIzq", x: -1.4, y: 1.3, ancho: 0.2, alto: 2.6, origen: "izq" },
-	{ id: "pilarMedio", x: 0.8, y: 1.3, ancho: 0.2, alto: 2.6, origen: "der" },
-	{ id: "bandaSuperior", x: -0.3, y: 2.45, ancho: 2.4, alto: 0.3, origen: "arriba" },
-	{ id: "divisorTV", x: -0.3, y: 1.225, ancho: 2.0, alto: 0.15, origen: "izq" },
-	{ id: "divisorBalda", x: -0.3, y: 0.9, ancho: 2.2, alto: 0.2, origen: "der" },
-	{ id: "zocalo", x: -0.3, y: 0.225, ancho: 2.4, alto: 0.45, origen: "abajo" },
-	{ id: "colDerSuperior", x: 1.2, y: 2.45, ancho: 0.6, alto: 0.3, origen: "arriba" },
-	{ id: "colDerInferior", x: 1.2, y: 0.15, ancho: 0.6, alto: 0.3, origen: "abajo" },
-	{ id: "hornacinaIzq", x: 0.95, y: 1.3, ancho: 0.1, alto: 2.0, origen: "izq" },
-	{ id: "hornacinaDer", x: 1.45, y: 1.3, ancho: 0.1, alto: 2.0, origen: "der" },
-];
-
-// huecos: panel trasero fijo dentro de cada recoveco (no se mueve, ya esta "puesto")
+/* ===== HUECOS DEL MUEBLE (x,y = centro; "pasante" atraviesa todo el fondo) ===== */
 const HUECOS = [
-	{ id: "tv", x: -0.3, y: 1.8, ancho: 2.0, alto: 1.0 },
-	{ id: "balda", x: -0.3, y: 1.075, ancho: 2.0, alto: 0.15 },
-	{ id: "bajo", x: -0.3, y: 0.625, ancho: 2.2, alto: 0.35 },
+	{ id: "tv", x: -0.3, y: 1.8, ancho: 2.0, alto: 1.0, pasante: false },
+	{ id: "balda", x: -0.3, y: 1.075, ancho: 2.0, alto: 0.15, pasante: false },
+	{ id: "bajo", x: -0.3, y: 0.625, ancho: 2.2, alto: 0.35, pasante: false },
+	{ id: "hornacina", x: 1.2, y: 1.3, ancho: 0.4, alto: 2.0, pasante: true },
 ];
+const PROFUNDIDAD_HUECO = 0.37; // recovecos no pasantes: dejan pared trasera solida
+const EPS_CSG = 0.02; // las cajas de resta sobresalen un poco para no dejar caras coplanares
 
-const MONTANTES_X = [-1.5, -1.3, 0.7, 0.9, 1.5];
-const TRAVESANOS_Y = [0, 1.0, 1.3, 2.3, 2.6];
+/* ===== MUEBLE MACIZO: bloque unico con los huecos restados por CSG (sin rendijas) ===== */
+function crearSolidoMueble() {
+	const evaluador = new Evaluator();
+	evaluador.useGroups = false;
+
+	const base = new Brush(new THREE.BoxGeometry(ANCHO_MUEBLE, ALTO_MUEBLE, FONDO_MUEBLE));
+	base.position.set(0, ALTO_MUEBLE / 2, 0);
+	base.updateMatrixWorld();
+
+	let solido = base;
+	HUECOS.forEach((h) => {
+		const profundidadCaja = h.pasante ? FONDO_MUEBLE + EPS_CSG * 2 : PROFUNDIDAD_HUECO + EPS_CSG;
+		const zCaja = h.pasante ? 0 : FONDO_MUEBLE / 2 - PROFUNDIDAD_HUECO / 2 + EPS_CSG / 2;
+		const caja = new Brush(new THREE.BoxGeometry(h.ancho, h.alto, profundidadCaja));
+		caja.position.set(h.x, h.y, zCaja);
+		caja.updateMatrixWorld();
+		solido = evaluador.evaluate(solido, caja, SUBTRACTION);
+	});
+
+	// el resultado de evaluate() queda expresado en el espacio local del primer brush
+	// (centrado en el origen); se hornea aqui el mismo desplazamiento para que la
+	// geometria final use coordenadas absolutas de la sala (y=0 es el suelo)
+	solido.geometry.translate(0, ALTO_MUEBLE / 2, 0);
+	solido.geometry.computeVertexNormals();
+	return solido.geometry;
+}
 
 export function iniciarEscenaHero({ contenedor, prefiereMenosMovimiento, esMovil }) {
 	const escena = new THREE.Scene();
@@ -211,6 +181,7 @@ export function iniciarEscenaHero({ contenedor, prefiereMenosMovimiento, esMovil
 	renderizador.setSize(contenedor.clientWidth, contenedor.clientHeight);
 	renderizador.shadowMap.enabled = !esMovil;
 	renderizador.shadowMap.type = THREE.PCFSoftShadowMap;
+	renderizador.localClippingEnabled = true;
 	renderizador.toneMapping = THREE.ACESFilmicToneMapping;
 	renderizador.toneMappingExposure = 0.92;
 	renderizador.outputColorSpace = THREE.SRGBColorSpace;
@@ -373,108 +344,40 @@ export function iniciarEscenaHero({ contenedor, prefiereMenosMovimiento, esMovil
 		escena.add(particulas);
 	}
 
-	/* ===== ESQUELETO METALICO DEL MUEBLE ===== */
+	/* ===== MUEBLE: bloque macizo unico (CSG), sin juntas ni piezas sueltas ===== */
 	const grupoObra = new THREE.Group();
 	escena.add(grupoObra);
 
-	const materialPerfil = new THREE.MeshStandardMaterial({ color: COLOR_GALVANIZADO, roughness: 0.4, metalness: 0.8 });
+	const geometriaSolido = crearSolidoMueble();
 
-	const montantesX = esMovil ? [-1.5, -1.3, 0.9, 1.5] : MONTANTES_X;
-	const geometriaMontante = crearGeometriaPerfil(0.06, 0.04, 0.01, ALTO_MUEBLE);
-	const montantes = montantesX.map((x) => {
-		const m = new THREE.Mesh(geometriaMontante, materialPerfil);
-		m.rotation.x = -Math.PI / 2;
-		m.position.set(x, 0, 0);
-		m.scale.z = 0.001;
-		m.castShadow = !esMovil;
-		grupoObra.add(m);
-		return m;
-	});
+	// fase "esqueleto": solo las aristas del bloque final, para que la estructura
+	// tenga exactamente la misma forma que el mueble terminado (sin inventar otra geometria)
+	const materialEsqueleto = new THREE.LineBasicMaterial({ color: COLOR_GALVANIZADO, transparent: true, opacity: 0 });
+	const esqueleto = new THREE.LineSegments(new THREE.EdgesGeometry(geometriaSolido, 20), materialEsqueleto);
+	grupoObra.add(esqueleto);
 
-	const travesanosY = esMovil ? [0, 1.3, 2.6] : TRAVESANOS_Y;
-	const geometriaTravesano = crearGeometriaPerfil(0.06, 0.04, 0.01, ANCHO_MUEBLE);
-	const travesanos = travesanosY.map((y) => {
-		const t = new THREE.Mesh(geometriaTravesano, materialPerfil);
-		t.rotation.y = Math.PI / 2;
-		t.position.set(-ANCHO_MUEBLE / 2, y, 0);
-		t.scale.z = 0.001;
-		grupoObra.add(t);
-		return t;
-	});
+	// fase "placas" -> "pintura": el bloque macizo, revelado de abajo arriba con un plano de recorte
+	// (asi nunca se ve una cara abierta: es un unico solido, no piezas independientes)
+	const materialSolido = new THREE.MeshStandardMaterial({ color: COLOR_PLACA_CRUDA, roughness: 0.9 });
+	const planoRecorte = new THREE.Plane(new THREE.Vector3(0, -1, 0), -0.05);
+	materialSolido.clippingPlanes = [planoRecorte];
+	materialSolido.clipShadows = true;
+	const solido = new THREE.Mesh(geometriaSolido, materialSolido);
+	solido.visible = false;
+	solido.castShadow = !esMovil;
+	solido.receiveShadow = !esMovil;
+	grupoObra.add(solido);
 
-	/* ===== PANELES TRASEROS DE LOS HUECOS (fijos) ===== */
-	const materialHueco = new THREE.MeshStandardMaterial({ color: COLOR_HUECO_INTERIOR, roughness: 0.95, transparent: true, opacity: 0 });
-	const panelesHueco = HUECOS.map((h) => {
-		const panel = new THREE.Mesh(new THREE.PlaneGeometry(h.ancho, h.alto), materialHueco);
-		panel.position.set(h.x, h.y, -FONDO_MUEBLE / 2 + 0.03);
-		panel.receiveShadow = !esMovil;
-		grupoObra.add(panel);
-		return panel;
-	});
+	// tapa fina que sella el corte mientras se "construye" de abajo arriba
+	const materialTapa = new THREE.MeshStandardMaterial({ color: COLOR_PLACA_CRUDA, roughness: 0.9, side: THREE.DoubleSide });
+	const tapaConstruccion = new THREE.Mesh(new THREE.PlaneGeometry(ANCHO_MUEBLE, FONDO_MUEBLE), materialTapa);
+	tapaConstruccion.rotation.x = -Math.PI / 2;
+	tapaConstruccion.visible = false;
+	grupoObra.add(tapaConstruccion);
 
-	/* ===== PLACAS DEL MUEBLE (deslizan y se atornillan) ===== */
-	const materialesPlaca = [];
-	const placas = SEGMENTOS.map((s, indice) => {
-		const geometria = crearGeometriaPlaca(s.ancho, s.alto, FONDO_MUEBLE);
-		const material = new THREE.MeshStandardMaterial({ color: COLOR_PLACA_CRUDA, roughness: 0.9 });
-		materialesPlaca.push(material);
-		const placa = new THREE.Mesh(geometria, material);
-
-		let xInicial = s.x, yInicial = s.y;
-		if (s.origen === "izq") xInicial -= 6;
-		else if (s.origen === "der") xInicial += 6;
-		else if (s.origen === "arriba") yInicial += 5;
-		else yInicial -= 5;
-
-		placa.position.set(xInicial, yInicial, -FONDO_MUEBLE / 2);
-		placa.userData = { xInicial, yInicial, xDestino: s.x, yDestino: s.y, indice };
-		placa.castShadow = !esMovil;
-		placa.receiveShadow = !esMovil;
-		grupoObra.add(placa);
-
-		// tornillos en dos columnas
-		const tornillos = [];
-		const materialTornillo = new THREE.MeshStandardMaterial({ color: 0x242424, roughness: 0.4, metalness: 0.7 });
-		const filas = Math.max(2, Math.round(s.alto / 0.4));
-		for (let f = 0; f < filas; f++) {
-			[0.2, 0.8].forEach((frac) => {
-				const tornillo = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.007, 0.006, 8), materialTornillo);
-				tornillo.rotation.x = Math.PI / 2;
-				tornillo.position.set(-s.ancho / 2 + s.ancho * frac, -s.alto / 2 + (s.alto / filas) * (f + 0.5), FONDO_MUEBLE / 2 - 0.01);
-				tornillo.scale.setScalar(0.001);
-				placa.add(tornillo);
-				tornillos.push(tornillo);
-			});
-		}
-		placa.userData.tornillos = tornillos;
-
-		return placa;
-	});
-
-	/* ===== CINTA EN LAS JUNTAS (entre placas vecinas) ===== */
-	const cintas = [];
-	for (let i = 0; i < SEGMENTOS.length; i++) {
-		for (let j = i + 1; j < SEGMENTOS.length; j++) {
-			const a = SEGMENTOS[i], b = SEGMENTOS[j];
-			const tocanX = Math.abs(a.x - b.x) < (a.ancho + b.ancho) / 2 + 0.02 && Math.abs(a.x - b.x) > (a.ancho + b.ancho) / 2 - 0.05;
-			const tocanY = Math.abs(a.y - b.y) < (a.alto + b.alto) / 2 + 0.02 && Math.abs(a.y - b.y) > (a.alto + b.alto) / 2 - 0.05;
-			if (!(tocanX || tocanY)) continue;
-			const x = (a.x + b.x) / 2;
-			const y = (a.y + b.y) / 2;
-			const vertical = tocanX;
-			const cinta = new THREE.Mesh(
-				new THREE.BoxGeometry(vertical ? 0.08 : Math.min(a.ancho, b.ancho) * 0.9, vertical ? Math.min(a.alto, b.alto) * 0.9 : 0.08, 0.006),
-				new THREE.MeshStandardMaterial({ color: COLOR_CINTA, roughness: 0.95, transparent: true, opacity: 0 })
-			);
-			cinta.position.set(x, y, FONDO_MUEBLE / 2 - 0.004);
-			grupoObra.add(cinta);
-			cintas.push(cinta);
-		}
-	}
-
-	/* ===== TIRAS LED DORADAS DENTRO DE LOS HUECOS ===== */
+	/* ===== TIRAS LED DORADAS DENTRO DE LOS HUECOS (no pasantes) ===== */
 	const materialLed = new THREE.MeshStandardMaterial({ color: 0x3a2f12, emissive: COLOR_LED, emissiveIntensity: 0 });
-	const ledsHueco = HUECOS.map((h) => {
+	const ledsHueco = HUECOS.filter((h) => !h.pasante).map((h) => {
 		const tira = new THREE.Mesh(new THREE.BoxGeometry(h.ancho - 0.06, 0.02, 0.02), materialLed);
 		tira.position.set(h.x, h.y + h.alto / 2 - 0.03, FONDO_MUEBLE / 2 - 0.02);
 		grupoObra.add(tira);
@@ -491,7 +394,7 @@ export function iniciarEscenaHero({ contenedor, prefiereMenosMovimiento, esMovil
 	const miraActual = miraFija.clone();
 
 	let paralaje = { x: 0, y: 0 };
-	const estadoActual = { esqueleto: 0, placas: 0, juntas: 0, pintura: 0, retirada: 0, luces: 0 };
+	const estadoActual = { esqueleto: 0, placas: 0, pintura: 0, luces: 0 };
 
 	/* ===== PROYECCION DEL HUECO DE TV A PANTALLA (para el texto HTML) ===== */
 	const huecoTV = HUECOS[0];
@@ -530,44 +433,27 @@ export function iniciarEscenaHero({ contenedor, prefiereMenosMovimiento, esMovil
 	}
 
 	/* ===== APLICAR ESTADO SEGUN EL SCROLL ===== */
+	const colorCruda = new THREE.Color(COLOR_PLACA_CRUDA);
+	const colorPintada = new THREE.Color(COLOR_PLACA_PINTADA);
+
 	function aplicarEstado(estado) {
-		// el esqueleto queda oculto (tapado por las placas) en cuanto la pintura avanza
-		const esqueletoTapado = estado.pintura > 0.15;
-		montantes.forEach((m, i) => {
-			const inicio = i / montantes.length;
-			const progreso = THREE.MathUtils.clamp((estado.esqueleto - inicio) * montantes.length * 1.4, 0, 1);
-			m.scale.z = THREE.MathUtils.lerp(0.001, 1, progreso);
-			m.visible = !esqueletoTapado;
-		});
-		travesanos.forEach((t, i) => {
-			const inicio = i / travesanos.length;
-			const progreso = THREE.MathUtils.clamp((estado.esqueleto - inicio) * travesanos.length * 1.4, 0, 1);
-			t.scale.z = THREE.MathUtils.lerp(0.001, 1, progreso);
-			t.visible = !esqueletoTapado;
-		});
+		// esqueleto: aristas del bloque final (misma forma exacta), se desvanece al llegar las placas
+		esqueleto.visible = estado.esqueleto > 0 && estado.placas < 0.98;
+		materialEsqueleto.opacity = Math.min(estado.esqueleto, 1 - estado.placas);
 
-		panelesHueco.forEach((p) => (p.material.opacity = estado.esqueleto));
+		// placas: el bloque macizo se "construye" de abajo arriba con un plano de recorte,
+		// siempre es una unica pieza cerrada (nunca una cara abierta ni rendijas)
+		solido.visible = estado.placas > 0;
+		const alturaRevelada = THREE.MathUtils.lerp(-0.05, ALTO_MUEBLE + 0.05, estado.placas);
+		planoRecorte.constant = alturaRevelada;
 
-		placas.forEach((placa, i) => {
-			const inicio = i / placas.length;
-			const progreso = THREE.MathUtils.clamp((estado.placas - inicio) * placas.length * 1.3, 0, 1);
-			placa.position.x = THREE.MathUtils.lerp(placa.userData.xInicial, placa.userData.xDestino, progreso);
-			placa.position.y = THREE.MathUtils.lerp(placa.userData.yInicial, placa.userData.yDestino, progreso);
+		const enConstruccion = estado.placas > 0.01 && estado.placas < 0.99;
+		tapaConstruccion.visible = enConstruccion;
+		tapaConstruccion.position.set(0, alturaRevelada, 0);
 
-			const progresoTornillos = THREE.MathUtils.clamp((progreso - 0.7) / 0.3, 0, 1);
-			placa.userData.tornillos.forEach((t, ti) => {
-				const d = THREE.MathUtils.clamp((progresoTornillos - ti * 0.1) * 6, 0, 1);
-				t.scale.setScalar(THREE.MathUtils.lerp(0.001, 1, d));
-			});
-
-			const progresoPintura = THREE.MathUtils.clamp((estado.pintura - inicio * 0.5) * 2.2, 0, 1);
-			materialesPlaca[i].color.copy(new THREE.Color(COLOR_PLACA_CRUDA).lerp(new THREE.Color(COLOR_PLACA_PINTADA), progresoPintura));
-			placa.userData.tornillos.forEach((t) => (t.visible = progresoPintura < 0.5));
-		});
-
-		cintas.forEach((c) => {
-			c.material.opacity = THREE.MathUtils.clamp(estado.juntas * 3, 0, 1) * (1 - estado.pintura);
-		});
+		const progresoPintura = estado.pintura;
+		materialSolido.color.copy(colorCruda).lerp(colorPintada, progresoPintura);
+		materialTapa.color.copy(materialSolido.color);
 
 		ledsHueco.forEach((l) => (l.material.emissiveIntensity = estado.luces * 3.2));
 		focosTecho.forEach((f) => {
@@ -664,7 +550,7 @@ export function iniciarEscenaHero({ contenedor, prefiereMenosMovimiento, esMovil
 	});
 
 	if (prefiereMenosMovimiento) {
-		actualizarDesdeScroll({ esqueleto: 1, placas: 1, juntas: 0, pintura: 1, retirada: 1, luces: 1 }, 1);
+		actualizarDesdeScroll({ esqueleto: 1, placas: 1, pintura: 1, luces: 1 }, 1);
 	}
 
 	return { actualizarDesdeScroll, actualizarParalaje, alRedimensionar, establecerVisible, registrarProyeccion };
