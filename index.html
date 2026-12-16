@@ -158,33 +158,42 @@
 		<section class="seccion-proceso" id="como-trabajamos" data-fondo="claro">
 			<h2 class="titulo-seccion">Cómo trabajamos</h2>
 			<div class="proceso-contenedor">
-				<svg class="proceso-linea" viewBox="0 0 2 100" preserveAspectRatio="none">
-					<path d="M1,0 L1,100"/>
-				</svg>
+				<div class="proceso-linea" aria-hidden="true"></div>
 
 				<div class="proceso-paso">
-					<span class="proceso-numero">01</span>
-					<h3>Visita y medición</h3>
-					<p>Vemos el espacio en persona y tomamos medidas reales antes de proponer nada.</p>
-				</div>
-				<div class="proceso-paso">
-					<span class="proceso-numero">02</span>
-					<h3>Presupuesto sin compromiso</h3>
-					<p>Presupuesto claro y detallado, sin letra pequeña, antes de empezar la obra.</p>
-				</div>
-				<div class="proceso-paso proceso-paso-video" data-video-fondo>
-					<div class="proceso-video-capa" aria-hidden="true">
-						<video class="proceso-video" muted loop playsinline preload="none" poster="img/obras/video-estructura-techo-poster.webp" data-src="img/obras/video-estructura-techo.mp4"></video>
-						<div class="proceso-video-oscurecido"></div>
+					<span class="proceso-marcador" aria-hidden="true"></span>
+					<div class="proceso-paso-texto">
+						<span class="proceso-numero">01</span>
+						<h3>Visita y medición</h3>
+						<p>Vemos el espacio en persona y tomamos medidas reales antes de proponer nada.</p>
 					</div>
-					<span class="proceso-numero">03</span>
-					<h3>Montaje</h3>
-					<p>Perfiles, placas, juntas y acabados, con los plazos acordados contigo.</p>
 				</div>
 				<div class="proceso-paso">
-					<span class="proceso-numero">04</span>
-					<h3>Acabado y limpieza</h3>
-					<p>Entregamos el espacio terminado y limpio, listo para usar.</p>
+					<span class="proceso-marcador" aria-hidden="true"></span>
+					<div class="proceso-paso-texto">
+						<span class="proceso-numero">02</span>
+						<h3>Presupuesto sin compromiso</h3>
+						<p>Presupuesto claro y detallado, sin letra pequeña, antes de empezar la obra.</p>
+					</div>
+				</div>
+				<div class="proceso-paso proceso-paso-video">
+					<span class="proceso-marcador" aria-hidden="true"></span>
+					<div class="proceso-paso-texto">
+						<span class="proceso-numero">03</span>
+						<h3>Montaje</h3>
+						<p>Perfiles, placas, juntas y acabados, con los plazos acordados contigo.</p>
+					</div>
+					<div class="proceso-video-tarjeta" data-video-fondo>
+						<video class="proceso-video" muted loop playsinline preload="none" poster="img/obras/video-estructura-techo-poster.webp" data-src="img/obras/video-estructura-techo.mp4"></video>
+					</div>
+				</div>
+				<div class="proceso-paso">
+					<span class="proceso-marcador" aria-hidden="true"></span>
+					<div class="proceso-paso-texto">
+						<span class="proceso-numero">04</span>
+						<h3>Acabado y limpieza</h3>
+						<p>Entregamos el espacio terminado y limpio, listo para usar.</p>
+					</div>
 				</div>
 			</div>
 		</section>
@@ -388,12 +397,13 @@
 				<p class="zona-texto">Si tu reforma está en Sevilla capital o en cualquier municipio de la provincia, nos desplazamos para estudiar tu proyecto.</p>
 			</div>
 			<div class="zona-mapa">
-				<svg viewBox="0 0 300 260" aria-hidden="true">
-					<path class="zona-mapa-forma" d="M40,30 L120,15 L180,35 L230,20 L280,60 L260,110 L290,150 L250,200 L190,230 L120,240 L60,210 L30,160 L50,110 L20,70 Z"/>
-					<circle class="zona-mapa-punto" cx="150" cy="120" r="7"/>
-					<circle class="zona-mapa-pulso" cx="150" cy="120" r="7"/>
+				<svg viewBox="0 0 300 260">
+					<title>Mapa de la provincia de Sevilla</title>
+					<path class="zona-mapa-forma" d="M46.7,240.1L40.1,233.8L42,231.8L43.6,224.7L42.9,221.9L39.8,213.7L38.8,209.1L39.5,206.3L44.8,201.2L42.6,197.7L46.1,192.3L43.9,190.3L44.8,183.8L42.6,180.7L46.4,169.5L44.8,167.3L39.1,162.7L44.5,157.8L42.3,156.1L43.3,149.6L49.3,148.4L50.2,145.3L46.4,140.4L45.5,136.7L43.3,134.7L40.4,125.8L38.5,125L36.6,119.8L37.6,114.4L30.9,112.1L23.7,112.9L20.8,111.8L18.9,113.5L17.7,111.5L18,107.2L19.2,104.9L22.7,104.1L24.6,98.9L26.8,96.9L26.5,94L30,95.2L38.5,90L49.6,87.1L54,88.3L57.8,87.4L58.7,91.4L62.8,90.6L64.4,86.9L62.8,82.3L67.3,79.1L70.7,82.5L74.5,82.5L75.8,80L74.8,75.1L72.9,70.8L70.4,70.8L70.7,67.9L75.5,62.1L72.9,59.6L69.8,61.6L67.3,58.1L67.9,55.8L76.4,48.6L79.9,48.6L88.7,45.7L92.2,46.9L94.1,45.5L99.8,46L102.6,39.4L102.3,36.8L104.5,36.2L106.1,33.1L103.3,29.6L105.5,23.3L109.9,21.5L110.5,17.5L115.9,14L117.8,14.9L123.8,12L127.6,12.9L131.4,10L137.1,12.9L134.5,16.1L136.1,18.4L133.3,21.3L129.5,22.7L130.7,29.6L136.1,30.2L144.6,20.7L151.6,21.8L151.9,24.7L155.4,25.9L157.9,28.5L157.9,30.5L163.9,37.7L164.8,40L164.2,45.5L167.7,50.4L170.2,51.2L175.3,55.5L174,58.1L175.6,63.3L174.6,64.2L176.8,69.6L184.4,73.1L186,74.8L184.4,81.7L187.3,84.6L190.1,85.4L189.8,89.1L190.7,94.9L189.8,98.9L187.9,100L186.3,97.5L182.8,98.9L181,102.3L178.7,98.9L176.8,99.8L175.6,103.2L176.2,105.8L178.4,106.4L175.9,108.9L180,114.4L183.2,115.2L183.5,119L188.2,113.8L194.8,112.1L200.8,107.2L208.7,102.1L212.5,105.5L214.4,104.3L218.5,105.2L217.6,100.6L215.4,98.9L218.5,98.6L220.4,102.9L221.1,99.5L227.1,95.5L233.7,97.5L235.9,102.3L240,106.9L238.4,114.4L241.9,112.7L243.2,113.5L242.9,118.7L243.2,125.8L241,130.4L242.9,130.4L247.3,139.8L251.1,142.7L249.8,145L256.1,145.6L254.5,149.8L258,155.5L259.6,155.5L258.6,159L264.3,164.4L266.5,162.7L269.1,163.8L271.6,163L273.5,159L278.5,163.3L279.2,169L278.5,171.2L281.1,172.4L282.3,177.2L277,177.8L272.9,176.4L270.6,179.2L273.2,180.1L271.3,182.4L271.9,185.2L274.4,187.5L267.2,191.2L263.7,194.9L257.7,189.5L258.3,186.9L254.2,187.2L253.6,191.8L251.1,194.3L247.9,194.9L247,191.5L242.2,191.2L241.6,194.6L247.3,198L246.3,202L243.5,204.6L240.3,205.7L236.5,210.3L229,213.7L225.8,216.5L222,216.8L217.9,218.8L216.3,217.4L213.5,221.6L210.6,225.6L204.6,229L200.5,232.7L195.2,223.9L191.1,218.8L191.1,215.7L186.3,220.2L185.1,222.8L178.4,227L175.9,229.9L175.6,232.7L172.1,233.5L169.9,229L170.2,225.3L172.4,223.9L174.6,219.9L172.7,213.1L168.9,214.8L162,216.2L164.2,220.2L167.7,223.6L166.1,227L161.7,229.6L159.8,233.3L156.3,236.1L158.5,240.9L151.6,237.2L151.3,231.6L148.4,231L146.8,232.7L145.6,230.1L142.4,230.1L140.2,226.5L136.1,229.9L135.8,233.5L132.9,236.4L126.3,235.3L120.3,235.5L114.9,237.2L110.5,240.6L108,248.3L108.6,250L103.6,248L98.5,248.3L96.9,249.7L78.3,247.2L71,242.3L60.6,240.1L56.8,240.6L54,238.1ZM230.2,117.5L229,112.1L229.3,108.9L227.1,110.7L226.1,108.9L221.7,108.6L228,111.8L226.7,114.9L229.3,114.4Z"/>
+					<circle class="zona-mapa-punto" cx="95.4" cy="153.7" r="5"/>
+					<circle class="zona-mapa-pulso" cx="95.4" cy="153.7" r="5"/>
+					<text class="zona-mapa-etiqueta" x="107.4" y="157.7">Sevilla capital</text>
 				</svg>
-				<span class="zona-mapa-etiqueta">Sevilla capital</span>
 			</div>
 		</section>
 
@@ -439,6 +449,7 @@
 		<p><a href="tel:+34691848496">691 84 84 96</a> · <a href="https://wa.me/34691848496" target="_blank" rel="noopener">WhatsApp</a></p>
 		<p data-rellenar-zona>Sevilla y provincia</p>
 		<p class="pie-year"></p>
+		<p class="pie-atribucion">Límites de la provincia: © IGN / INE (CC-BY 4.0)</p>
 		<a href="#" class="pie-arriba" data-volver-arriba>Volver arriba ↑</a>
 	</footer>
 

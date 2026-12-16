@@ -233,9 +233,9 @@ function iniciarCifras() {
 	});
 }
 
-/* ===== ZONA: SKYLINE DE SEVILLA QUE SE DIBUJA ===== */
-function iniciarZona() {
-	const trazo = document.querySelector(".zona-skyline-trazo");
+/* ===== ZONA: SKYLINE Y MAPA DE LA PROVINCIA QUE SE DIBUJAN CON EL SCROLL ===== */
+function iniciarTrazoAnimado(selector, final) {
+	const trazo = document.querySelector(selector);
 	if (!trazo) return;
 
 	const longitud = trazo.getTotalLength();
@@ -246,9 +246,14 @@ function iniciarZona() {
 		gsap.to(trazo, {
 			strokeDashoffset: 0,
 			ease: "none",
-			scrollTrigger: { trigger: ".seccion-zona", start: "top 85%", end: "top 20%", scrub: 1 },
+			scrollTrigger: { trigger: ".seccion-zona", start: "top 85%", end: final, scrub: 1 },
 		});
 	}
+}
+
+function iniciarZona() {
+	iniciarTrazoAnimado(".zona-skyline-trazo", "top 20%");
+	iniciarTrazoAnimado(".zona-mapa-forma", "top -20%");
 }
 
 export function iniciarSeccionesFase3() {

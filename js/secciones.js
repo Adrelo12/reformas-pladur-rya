@@ -133,16 +133,14 @@ function iniciarServiciosHorizontal() {
 /* ===== CÓMO TRABAJAMOS: LÍNEA QUE SE DIBUJA + PASOS ===== */
 function iniciarProceso() {
 	const contenedor = document.querySelector(".proceso-contenedor");
-	const linea = document.querySelector(".proceso-linea path");
+	const linea = document.querySelector(".proceso-linea");
 	if (!contenedor || !linea) return;
 
-	const longitud = linea.getTotalLength();
-	linea.style.strokeDasharray = longitud;
-	linea.style.strokeDashoffset = prefiereMenosMovimiento ? 0 : longitud;
-
-	if (!prefiereMenosMovimiento) {
+	if (prefiereMenosMovimiento) {
+		linea.style.transform = "scaleY(1)";
+	} else {
 		gsap.to(linea, {
-			strokeDashoffset: 0,
+			scaleY: 1,
 			ease: "none",
 			scrollTrigger: {
 				trigger: contenedor,
@@ -164,7 +162,7 @@ function iniciarProceso() {
 	});
 }
 
-/* ===== VIDEO DE FONDO DEL PASO "03 MONTAJE": solo se carga cerca de la pantalla ===== */
+/* ===== VIDEO DE LA TARJETA DEL PASO "03 MONTAJE": solo se carga cerca de la pantalla ===== */
 function iniciarVideoProceso() {
 	const contenedor = document.querySelector("[data-video-fondo]");
 	const video = contenedor?.querySelector("video");

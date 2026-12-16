@@ -415,33 +415,40 @@ body.fondo-claro .menu-boton span { background: var(--color-negro); }
 	position: relative;
 	max-width: 640px;
 	margin: 0 auto;
-	padding-left: 50px;
+	padding-left: 40px;
+	display: flex;
+	flex-direction: column;
+	gap: 80px;
 }
 
+/* linea de tiempo: una sola barra continua, se revela con el scroll (scaleY) */
 .proceso-linea {
 	position: absolute;
-	left: 0;
+	left: 14px;
 	top: 0;
+	bottom: 0;
 	width: 2px;
-	height: 100%;
-	overflow: visible;
-}
-
-.proceso-linea path {
-	fill: none;
-	stroke: var(--color-acento);
-	stroke-width: 2;
-	vector-effect: non-scaling-stroke;
+	background: var(--color-acento);
+	transform: scaleY(0);
+	transform-origin: top center;
 }
 
 .proceso-paso {
 	position: relative;
-	padding: 0 0 70px 30px;
 	opacity: 0;
 	transform: translateY(40px);
 }
 
-.proceso-paso:last-child { padding-bottom: 0; }
+/* marcador alineado con el numero de cada paso, centrado sobre la linea */
+.proceso-marcador {
+	position: absolute;
+	left: -31px;
+	top: 4px;
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+	background: var(--color-acento);
+}
 
 .proceso-numero {
 	display: block;
@@ -461,32 +468,34 @@ body.fondo-claro .menu-boton span { background: var(--color-negro); }
 	max-width: 460px;
 }
 
-/* paso "03 Montaje": video de la estructura de fondo, con capa oscura para leer el texto */
+/* paso "03 Montaje": texto + tarjeta de video en dos columnas (una en movil) */
 .proceso-paso-video {
-	padding: 24px 24px 70px 30px;
-	border-radius: 16px;
-	overflow: hidden;
-	color: var(--color-yeso);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 28px;
 }
 
-.proceso-paso-video h3 { color: var(--color-yeso); }
-.proceso-paso-video p { color: var(--color-yeso); opacity: 0.85; }
+.proceso-paso-video .proceso-paso-texto { flex: 1 1 220px; }
 
-.proceso-video-capa { position: absolute; inset: 0; z-index: -2; }
+.proceso-video-tarjeta {
+	flex: 1 1 260px;
+	max-width: 360px;
+	aspect-ratio: 16 / 9;
+	border-radius: 16px;
+	overflow: hidden;
+	box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
 
-.proceso-video-capa video {
-	position: absolute;
-	inset: 0;
+.proceso-video-tarjeta video {
+	display: block;
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
 }
 
-.proceso-video-oscurecido {
-	position: absolute;
-	inset: 0;
-	z-index: -1;
-	background: rgba(10, 10, 10, 0.72);
+@media (max-width: 900px) {
+	.proceso-video-tarjeta { max-width: none; flex-basis: 100%; }
 }
 
 /* ===== ANTES / DESPUÉS ===== */
@@ -826,9 +835,9 @@ body.fondo-claro .menu-boton span { background: var(--color-negro); }
 .zona-mapa svg { width: 240px; height: auto; }
 
 .zona-mapa-forma {
-	fill: rgba(154, 160, 166, 0.15);
-	stroke: var(--color-perfil);
-	stroke-width: 2;
+	fill: #333;
+	stroke: var(--color-acento);
+	stroke-width: 1.2;
 }
 
 .zona-mapa-punto { fill: var(--color-acento); }
@@ -837,7 +846,7 @@ body.fondo-claro .menu-boton span { background: var(--color-negro); }
 	fill: none;
 	stroke: var(--color-acento);
 	stroke-width: 2;
-	transform-origin: 150px 120px;
+	transform-origin: 95.4px 153.7px;
 	animation: pulso-mapa 2.2s ease-out infinite;
 }
 
@@ -847,11 +856,12 @@ body.fondo-claro .menu-boton span { background: var(--color-negro); }
 }
 
 .zona-mapa-etiqueta {
-	margin-top: 14px;
-	font-size: 13px;
-	letter-spacing: 1px;
+	font-family: var(--fuente-texto);
+	font-size: 12px;
+	letter-spacing: 0.5px;
 	text-transform: uppercase;
-	color: var(--color-texto-suave);
+	fill: var(--color-texto-suave);
+	dominant-baseline: middle;
 }
 
 /* ===== CONTACTO ===== */
@@ -1017,6 +1027,8 @@ body.fondo-claro .cabecera-telefono {
 }
 
 .pie p { margin: 6px 0; }
+
+.pie-atribucion { font-size: 12px; opacity: 0.75; }
 
 /* ===== RESPONSIVE ===== */
 
