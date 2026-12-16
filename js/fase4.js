@@ -45,29 +45,6 @@ function iniciarTextoMagnetico() {
 	});
 }
 
-/* ===== CURSOR PERSONALIZADO ===== */
-function iniciarCursorPersonalizado() {
-	if (esTactil || prefiereMenosMovimiento) return;
-
-	const cursor = document.createElement("div");
-	cursor.className = "cursor-personalizado";
-	document.body.appendChild(cursor);
-	document.documentElement.classList.add("cursor-oculto");
-
-	const mover = gsap.quickTo(cursor, "x", { duration: 0.15, ease: "power2.out" });
-	const moverY = gsap.quickTo(cursor, "y", { duration: 0.15, ease: "power2.out" });
-
-	window.addEventListener("pointermove", (evento) => {
-		mover(evento.clientX);
-		moverY(evento.clientY);
-	});
-
-	document.querySelectorAll("a, button, [data-magnetico]").forEach((elemento) => {
-		elemento.addEventListener("pointerenter", () => gsap.to(cursor, { scale: 2.6, duration: 0.3 }));
-		elemento.addEventListener("pointerleave", () => gsap.to(cursor, { scale: 1, duration: 0.3 }));
-	});
-}
-
 /* ===== FORMULARIO DE CONTACTO -> WHATSAPP ===== */
 function iniciarFormularioContacto() {
 	const formulario = document.querySelector("[data-formulario-contacto]");
@@ -117,7 +94,6 @@ function iniciarTransicionFondo() {
 export function iniciarSeccionesFase4(lenis) {
 	iniciarBotonesMagneticos();
 	iniciarTextoMagnetico();
-	iniciarCursorPersonalizado();
 	iniciarFormularioContacto();
 	iniciarVolverArriba(lenis);
 	iniciarTransicionFondo();

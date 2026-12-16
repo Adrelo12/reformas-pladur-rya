@@ -29,6 +29,8 @@ h1, h2, h3 {
 
 a { color: inherit; text-decoration: none; }
 
+a, button, [role="button"] { cursor: pointer; }
+
 /* cuadricula tecnica de fondo, muy sutil, tipo plano de obra */
 body {
 	background-image:
@@ -963,27 +965,6 @@ body.fondo-claro .menu-boton span { background: var(--color-negro); }
 
 .whatsapp-flotante svg { width: 28px; height: 28px; }
 
-/* ===== CURSOR PERSONALIZADO (solo escritorio con raton fino) ===== */
-html.cursor-oculto,
-html.cursor-oculto * {
-	cursor: none !important;
-}
-
-.cursor-personalizado {
-	position: fixed;
-	top: 0;
-	left: 0;
-	width: 16px;
-	height: 16px;
-	border-radius: 50%;
-	background: var(--color-acento);
-	pointer-events: none;
-	z-index: 300;
-	mix-blend-mode: difference;
-	transform: translate(-50%, -50%);
-	will-change: transform, width, height;
-}
-
 /* ===== TRANSICIÓN DE FONDO ENTRE SECCIONES ===== */
 body {
 	transition: background-color 0.6s ease, color 0.6s ease;
@@ -1157,9 +1138,4 @@ html, body { max-width: 100%; overflow-x: hidden; }
 	.seccion-hero-pin { height: 100vh; }
 	.seccion-servicios { height: auto; overflow: visible; }
 	.servicios-pista { flex-wrap: wrap; width: auto; padding: 0 20px; justify-content: center; }
-	.cursor-personalizado { display: none !important; }
-}
-
-@media (pointer: coarse) {
-	.cursor-personalizado { display: none !important; }
 }
